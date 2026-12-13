@@ -14,6 +14,8 @@ Every number in it links to a real posting.
 ![Postgres](https://img.shields.io/badge/Postgres-checkpointer-4169E1?logo=postgresql&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-15%20passing-brightgreen)
 
+### [▶ Try the live app](https://talent-market-scout-snowy.vercel.app)
+
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Design decisions](#-design-decisions) · [Edge cases](#-edge-cases) · [Limitations](#-known-limitations)
 
 </div>
