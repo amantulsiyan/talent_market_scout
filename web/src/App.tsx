@@ -72,11 +72,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-baseline justify-between gap-4 px-4 py-4 sm:px-6">
-          <p className="font-serif text-lg">
+          <p className="condensed text-xl font-bold">
             Talent Market Scout
-            <span className="ml-3 hidden text-sm text-muted sm:inline">hiring briefs from live job postings</span>
+            <span className="ml-3 hidden font-sans text-sm font-normal tracking-normal text-muted sm:inline">hiring briefs from live job postings</span>
           </p>
           <ApiStatusText status={status} />
         </div>
@@ -95,14 +95,14 @@ export default function App() {
             {result && <BriefView brief={result.brief} markdown={result.markdown} postings={result.postings} />}
             {busy && !result && (
               <section aria-live="polite" className="border-t border-line pt-6">
-                <p className="font-mono text-sm text-muted">
-                  {current ? `${current} — done. Next step running…` : 'Reading the request…'}
+                <p className="text-sm text-muted">
+                  {current ? `Finished “${current}”. Working on the next step…` : 'Reading the request…'}
                 </p>
                 <div className="mt-5 space-y-3" aria-hidden>
                   {[70, 100, 92, 55].map((w, i) => (
                     <div
                       key={i}
-                      className="h-2.5 animate-pulse bg-line/70 motion-reduce:animate-none"
+                      className="h-2.5 animate-pulse rounded-full bg-line motion-reduce:animate-none"
                       style={{ width: `${w}%` }}
                     />
                   ))}
@@ -127,14 +127,14 @@ export default function App() {
 
 function ApiStatusText({ status }: { status: ApiStatus }) {
   const map = {
-    checking: ['text-faint', 'checking api'],
-    ok: ['text-good', 'api ok'],
-    warn: ['text-warn', 'api: config missing'],
-    down: ['text-bad', 'api offline'],
+    checking: ['text-faint', 'Checking API'],
+    ok: ['text-good', 'API ready'],
+    warn: ['text-warn', 'API missing config'],
+    down: ['text-bad', 'API offline'],
   } as const
   const [color, label] = map[status]
   return (
-    <span className={`shrink-0 font-mono text-xs ${color}`}>
+    <span className={`shrink-0 text-xs font-semibold ${color}`}>
       <span aria-hidden>● </span>
       {label}
     </span>
