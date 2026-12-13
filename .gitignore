@@ -8,3 +8,4 @@ __pycache__/
 runs/
 .claude/
 DEMO_SCRIPT.md
+evals/report.json
