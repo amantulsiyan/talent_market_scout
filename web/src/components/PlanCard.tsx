@@ -24,8 +24,8 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
   }
 
   return (
-    <section className="fade-up border border-line bg-surface p-5 sm:p-6">
-      <p className="label text-accent">Paused — check the search before it runs</p>
+    <section className="fade-up rounded-md border border-line border-t-4 border-t-mark bg-surface p-5 sm:p-6">
+      <h2 className="condensed text-2xl font-bold">Check the search before any postings are fetched</h2>
       {plan.rationale && <p className="mt-2 max-w-prose leading-relaxed text-muted">{plan.rationale}</p>}
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <label className="sm:col-span-2">
@@ -41,7 +41,7 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
             disabled={busy}
             onChange={(e) => setLocation(e.target.value)}
           />
-          <span className="mt-1 block font-mono text-xs text-faint">country {plan.country_code.toUpperCase() || '?'}</span>
+          <span className="mt-1 block text-xs text-muted">Country: {plan.country_code.toUpperCase() || '?'}</span>
         </label>
         <label>
           <span className="label">
@@ -62,7 +62,7 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
         type="button"
         disabled={busy}
         onClick={approve}
-        className="mt-6 bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent disabled:bg-line disabled:text-faint"
+        className="mt-6 w-full rounded bg-accent px-5 py-3 font-display font-semibold text-white transition-colors hover:bg-ink disabled:bg-line disabled:text-muted sm:w-auto"
       >
         Approve and fetch postings
       </button>
