@@ -7,6 +7,7 @@
 Type `"Data Analyst, Bangalore"` and get open roles, pay, in-demand skills and how hard the role will be to fill.
 Every number links to a real posting.
 
+[![CI](https://github.com/amantulsiyan/talent_market_scout/actions/workflows/ci.yml/badge.svg)](https://github.com/amantulsiyan/talent_market_scout/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-streaming-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
@@ -107,7 +108,7 @@ cd web; npm install; npm run dev                 # UI → http://localhost:5173 
 
 ## 🛠 Development
 
-**Tests** need no API keys (fake LLM and fake jobs API):
+**Tests** need no API keys (fake LLM and fake jobs API). [CI](.github/workflows/ci.yml) runs them, plus the web build, on every push and pull request:
 
 ```bash
 pytest -q
