@@ -21,28 +21,26 @@ interface Props {
   running: boolean
 }
 
-/** A plain run log: numbered lines, newest at the bottom. */
+/** Run log drawn as a route: one stop per agent step, newest at the bottom. */
 export function Trace({ steps, running }: Props) {
   return (
     <section className="border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
       <h2 className="label">Run log</h2>
       {steps.length === 0 && !running && <p className="mt-3 text-sm text-faint">Nothing yet.</p>}
-      <ol className="mt-3 space-y-3 font-mono text-xs" aria-label="Agent progress">
+      <ol className="relative mt-4 space-y-4 text-sm before:absolute before:top-2 before:bottom-2 before:left-[10.5px] before:w-px before:bg-line" aria-label="Agent progress">
         {steps.map((s, i) => (
-          <li key={i} className="fade-up flex gap-3">
-            <span className="w-5 shrink-0 text-faint tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+          <li key={i} className="fade-up relative flex gap-3">
+            <span aria-hidden className="mt-0.5 h-[22px] w-[22px] shrink-0 rounded-full border-2 border-accent bg-surface text-center text-[10px] leading-[18px] font-bold text-accent tabular-nums">{i + 1}</span>
             <div className="min-w-0">
-              <span className={s.node === 'broaden' ? 'text-warn' : 'text-ink'}>{LABELS[s.node] ?? s.node}</span>
-              {s.detail && <div className="mt-0.5 break-words text-muted">{s.detail}</div>}
+              <span className={`font-display font-semibold ${s.node === 'broaden' ? 'text-warn' : 'text-ink'}`}>{LABELS[s.node] ?? s.node}</span>
+              {s.detail && <div className="mt-0.5 text-xs break-words text-muted">{s.detail}</div>}
             </div>
           </li>
         ))}
         {running && (
-          <li className="flex gap-3 text-muted" aria-current="step">
-            <span className="w-5 shrink-0 tabular-nums">{String(steps.length + 1).padStart(2, '0')}</span>
-            <span>
-              running<span className="animate-pulse motion-reduce:animate-none">_</span>
-            </span>
+          <li className="relative flex gap-3 text-muted" aria-current="step">
+            <span aria-hidden className="mt-0.5 h-[22px] w-[22px] shrink-0 animate-pulse rounded-full border-2 border-ink bg-mark motion-reduce:animate-none" />
+            <span>Working…</span>
           </li>
         )}
       </ol>
