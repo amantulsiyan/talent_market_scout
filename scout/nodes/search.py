@@ -113,11 +113,16 @@ def broaden(state) -> dict:
     if retry == 1:
         plan["seniority"] = None
         plan["max_days_old"] = max(plan["max_days_old"], 60)
-        head = state["request"]["role"].split()[-1].lower()
-        if head not in [v.lower() for v in plan["title_variants"]]:
+        # Only fall back to the bare head noun for multi-word roles whose head is specific enough;
+        # "Python Developer" -> "developer" would pull in unrelated Java/SAP jobs.
+        words = state["request"]["role"].lower().split()
+        generic = {"developer", "engineer", "manager", "analyst", "consultant", "specialist",
+                   "associate", "executive", "officer", "assistant", "technician", "operator"}
+        head = words[-1] if words else ""
+        step = f"Only {n} postings: dropped seniority, widened dates to {plan['max_days_old']} days"
+        if head and head not in generic and head not in [v.lower() for v in plan["title_variants"]]:
             plan["title_variants"] = plan["title_variants"] + [head]
-        step = (f"Only {n} postings: dropped seniority, widened dates to {plan['max_days_old']} days, "
-                f"added generic title '{head}'")
+            step += f", added generic title '{head}'"
     else:
         old = plan["location"] or "whole country"
         plan["location"] = ""
