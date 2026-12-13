@@ -1,40 +1,66 @@
 @import "tailwindcss";
 
-/* Paper-and-ink palette with one accent. No gradients, no glow, hairline rules instead of shadows. */
+/* "Marked-up shortlist": cool sheet-on-desk palette, navy ink, one highlighter yellow
+   reserved for evidence and the active state, teal for things you can press. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  --color-paper: #f5f3ee;
-  --color-surface: #fffefb;
-  --color-ink: #1a1915;
-  --color-muted: #6e6b62;
-  --color-faint: #a19d92;
-  --color-line: #e3e0d7;
-  --color-accent: #b8461b;
-  --color-accent-soft: #f6e7df;
-  --color-good: #2f6b3a;
-  --color-warn: #9a6a00;
-  --color-bad: #a1312a;
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-display);
+  --color-paper: #e8edf1;
+  --color-surface: #fbfcfd;
+  --color-ink: #14213d;
+  --color-muted: #5b6577;
+  --color-faint: #8590a2;
+  --color-line: #d3dae2;
+  --color-accent: #0e6e63;
+  --color-accent-soft: #d6ece8;
+  --color-mark: #f5dc4a;
+  --color-good: #1f7a3d;
+  --color-warn: #8a5a00;
+  --color-bad: #b0302a;
 }
 
 body {
   @apply bg-paper font-sans text-ink antialiased;
 }
 
-::selection {
-  background: var(--color-accent-soft);
+::selection { background: var(--color-mark); }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
+/* Small sentence-case label, not tracked-out caps. */
 .label {
-  @apply font-mono text-[11px] tracking-[0.08em] text-muted uppercase;
+  @apply font-display text-[13px] font-semibold text-muted;
+  font-variation-settings: "wdth" 100;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* Condensed display cut for role names and big figures. */
+.condensed {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 72;
+  letter-spacing: -0.01em;
 }
+
+/* The highlighter stroke: a slightly uneven marker band behind text. */
+.mark {
+  background: linear-gradient(104deg, transparent 0.4em, var(--color-mark) 0.5em, var(--color-mark) calc(100% - 0.5em), transparent calc(100% - 0.4em)) 0 62% / 100% 0.62em no-repeat;
+  padding: 0 0.2em;
+  margin: 0 -0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .fade-up { animation: fade-in 0.2s ease-out both; }
+
+/* The one orchestrated moment: the highlighter sweeps under the brief title. */
+@keyframes sweep { from { background-size: 0% 0.62em; } to { background-size: 100% 0.62em; } }
+.mark-sweep { animation: sweep 0.6s 0.15s cubic-bezier(.3,.7,.2,1) both; }
+
 @media (prefers-reduced-motion: reduce) {
-  .fade-up { animation: none; }
+  .fade-up, .mark-sweep { animation: none; }
 }
