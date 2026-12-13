@@ -1,13 +1,13 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore, India",
-  "summary": "The Data Analyst job market in Bangalore is active, with 107 postings from 86 unique employers in the recent period. While demand is steady and a significant share of postings are for senior roles, salary transparency is low, with only 8 out of 107 postings disclosing pay details.",
+  "summary": "The Data Analyst job market in Bangalore is active, with 106 postings from 84 unique employers in the latest sample. About 32% of postings are for senior roles, and a similar share were posted in the last 7 days, indicating ongoing demand. Salary data is limited, with only 8 postings disclosing pay, so compensation figures should be treated with caution.",
   "insights": [
     {
-      "text": "There are 107 Data Analyst job postings in Bangalore, indicating a healthy level of demand for this role.",
+      "text": "There are 106 Data Analyst job postings in Bangalore, representing 84 unique employers.",
       "basis": "demand",
       "confidence": "High",
-      "posting_count": 107,
+      "posting_count": 106,
       "evidence_ids": [
         "5969568911",
         "5983734064",
@@ -42,10 +42,10 @@
       ]
     },
     {
-      "text": "38 postings (35.5%) were listed in the past 7 days, showing recent and ongoing hiring activity.",
+      "text": "34 out of 106 postings (32%) were published in the last 7 days, showing recent hiring activity.",
       "basis": "recency",
       "confidence": "High",
-      "posting_count": 38,
+      "posting_count": 34,
       "evidence_ids": [
         "6000805227",
         "6002220974",
@@ -55,7 +55,6 @@
         "5996767200",
         "5996252513",
         "5997996462",
-        "5991319463",
         "5994548741",
         "6000814523",
         "6000805333",
@@ -76,14 +75,15 @@
         "6000805352",
         "5992086272",
         "5992562306",
-        "5997830362"
+        "5997830362",
+        "6002218535"
       ]
     },
     {
-      "text": "86 unique employers are currently hiring for Data Analyst positions, with Amazon leading at 5 postings.",
+      "text": "Amazon leads with 5 postings, followed by Cisco and Natwest Group with 3 each among top employers.",
       "basis": "employers",
       "confidence": "High",
-      "posting_count": 107,
+      "posting_count": 106,
       "evidence_ids": [
         "5990725079",
         "5990725336",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "text": "Only 8 out of 107 postings (7.5%) disclosed salary information, making compensation data limited and potentially unrepresentative.",
+      "text": "Only 8 out of 106 postings disclosed salary, with a median annual pay of \u20b91,525,000 INR; this low disclosure rate (7.5%) means salary figures may not be representative.",
       "basis": "compensation",
       "confidence": "Low",
       "posting_count": 8,
@@ -119,29 +119,12 @@
       ]
     },
     {
-      "text": "The disclosed annual salary for Data Analyst roles ranges from \u20b91,325,000 (25th percentile) to \u20b91,750,000 (75th percentile), with a median of \u20b91,525,000, but this is based on a small sample of 8 postings.",
-      "basis": "compensation",
-      "confidence": "Low",
-      "posting_count": 8,
-      "evidence_ids": [
-        "5987233012",
-        "5997996462",
-        "5964494066",
-        "5967974292",
-        "5993596793",
-        "5996474932",
-        "5980745145",
-        "5981042737"
-      ]
-    },
-    {
-      "text": "Top skills requested include SQL (10 mentions), ETL (8), Reporting (7), and Python (6), highlighting the technical expertise employers seek.",
+      "text": "The most frequently requested skills are SQL (9 mentions), Data Analysis (7), ETL (7), and Python (6).",
       "basis": "skills",
-      "confidence": "Medium",
-      "posting_count": 10,
+      "confidence": "Low",
+      "posting_count": 9,
       "evidence_ids": [
         "5970557610",
-        "5980717962",
         "5980745145",
         "5983333856",
         "5983734064",
@@ -153,10 +136,48 @@
       ]
     },
     {
-      "text": "About 31.8% of postings are for senior-level roles, suggesting opportunities for experienced analysts as well as entry-level candidates.",
+      "text": "About 32% of postings are for senior roles, indicating opportunities at multiple experience levels.",
       "basis": "demand",
       "confidence": "High",
-      "posting_count": 107,
+      "posting_count": 106,
+      "evidence_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000814523",
+        "6000805333"
+      ]
+    },
+    {
+      "text": "Full-time roles account for 46 postings, while 60 postings did not specify contract type.",
+      "basis": "demand",
+      "confidence": "High",
+      "posting_count": 106,
       "evidence_ids": [
         "5969568911",
         "5983734064",
@@ -204,21 +225,21 @@
     },
     "top_skills": [
       "SQL",
+      "Data Analysis",
       "ETL",
-      "Reporting",
       "Python",
-      "BI"
+      "AI"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "Strong recent posting activity and a large number of unique employers indicate a competitive hiring environment.",
+    "reason": "Strong recent posting activity and a high number of unique employers make this a competitive market.",
     "score": 3,
     "signals": {
-      "postings": 107,
-      "unique_employers": 86,
-      "recent_7d_share": 0.355,
-      "senior_share": 0.318
+      "postings": 106,
+      "unique_employers": 84,
+      "recent_7d_share": 0.321,
+      "senior_share": 0.321
     }
   },
   "run_notes": {
@@ -240,19 +261,19 @@
     },
     "broaden_steps": [],
     "postings_fetched": 150,
-    "postings_analysed": 107,
+    "postings_analysed": 106,
     "salary_audit": {
-      "total": 107,
+      "total": 106,
       "disclosed": 8,
       "predicted_excluded": 0,
-      "missing": 99,
+      "missing": 98,
       "converted_hourly": 0,
       "converted_monthly": 0
     },
-    "skills_dropped_ungrounded": 26,
+    "skills_dropped_ungrounded": 15,
     "api_errors": [],
     "llm_notes": [
-      "Skill variants merged: Agentic AI\u2192AI, Artificial Intelligence\u2192AI, BI/reporting tools\u2192BI, Business Intelligence\u2192BI, DAX\u2192Power BI, Dashboards\u2192Reporting, Data Modelling\u2192Data Modeling, Data Models\u2192Data Modeling, Data Quality Checks\u2192Data Quality, Data Warehouses\u2192Data Warehousing, ETL mappings\u2192ETL, Gen AI\u2192AI, LLM\u2192AI, Modelling\u2192Data Modeling, PL/SQL\u2192SQL, Power Query\u2192Power BI, Reports\u2192Reporting, Spark SQL\u2192SQL"
+      "Skill variants merged: Analytics\u2192Data Analysis, Artificial Intelligence\u2192AI, BI/reporting tools\u2192Business Intelligence, Data Analytics\u2192Data Analysis, Data Modelling\u2192Data Modeling, Data Warehouses\u2192Data Warehousing"
     ]
   }
 }

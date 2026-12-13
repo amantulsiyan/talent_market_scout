@@ -1,28 +1,56 @@
 # Talent Market Brief: Data Analyst — Bangalore, India
 
-The Data Analyst job market in Bangalore is active, with 107 postings from 86 unique employers in the recent period. While demand is steady and a significant share of postings are for senior roles, salary transparency is low, with only 8 out of 107 postings disclosing pay details.
+The Data Analyst job market in Bangalore is active, with 106 postings from 84 unique employers in the latest sample. About 32% of postings are for senior roles, and a similar share were posted in the last 7 days, indicating ongoing demand. Salary data is limited, with only 8 postings disclosing pay, so compensation figures should be treated with caution.
 
-**Hiring outlook: Competitive** — Strong recent posting activity and a large number of unique employers indicate a competitive hiring environment.
+**Hiring outlook: Competitive** — Strong recent posting activity and a high number of unique employers make this a competitive market.
 
 ## Insights
 
-- **[High]** There are 107 Data Analyst job postings in Bangalore, indicating a healthy level of demand for this role. _(n=107, demand)_
-- **[High]** 38 postings (35.5%) were listed in the past 7 days, showing recent and ongoing hiring activity. _(n=38, recency)_
-- **[High]** 86 unique employers are currently hiring for Data Analyst positions, with Amazon leading at 5 postings. _(n=107, employers)_
-- **[Low]** Only 8 out of 107 postings (7.5%) disclosed salary information, making compensation data limited and potentially unrepresentative. _(n=8, compensation)_
-- **[Low]** The disclosed annual salary for Data Analyst roles ranges from ₹1,325,000 (25th percentile) to ₹1,750,000 (75th percentile), with a median of ₹1,525,000, but this is based on a small sample of 8 postings. _(n=8, compensation)_
-- **[Medium]** Top skills requested include SQL (10 mentions), ETL (8), Reporting (7), and Python (6), highlighting the technical expertise employers seek. _(n=10, skills)_
-- **[High]** About 31.8% of postings are for senior-level roles, suggesting opportunities for experienced analysts as well as entry-level candidates. _(n=107, demand)_
+- **[High]** There are 106 Data Analyst job postings in Bangalore, representing 84 unique employers. _(n=106, demand)_
+  - [Data Analyst, Eurofins GSC IT DC](https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, Smiths Detection](https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, India’s first online school](https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=5c69d0f8)
+  - and 27 more postings
+- **[High]** 34 out of 106 postings (32%) were published in the last 7 days, showing recent hiring activity. _(n=34, recency)_
+  - [Data Analyst, Kyndryl](https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, Target](https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, Cisco](https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=5c69d0f8)
+  - and 27 more postings
+- **[High]** Amazon leads with 5 postings, followed by Cisco and Natwest Group with 3 each among top employers. _(n=106, employers)_
+  - [Business Analyst, Global Solutions & Risk Compliance (GSRC), Amazon](https://www.adzuna.in/details/5990725079?utm_medium=api&utm_source=5c69d0f8)
+  - [Business Analyst II, Account Integrity, Amazon](https://www.adzuna.in/details/5990725336?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Engineer, FinOps FP&A, Amazon](https://www.adzuna.in/details/5990725171?utm_medium=api&utm_source=5c69d0f8)
+  - and 12 more postings
+- **[Low]** Only 8 out of 106 postings disclosed salary, with a median annual pay of ₹1,525,000 INR; this low disclosure rate (7.5%) means salary figures may not be representative. _(n=8, compensation)_
+  - [Sr. Data Analyst, Time Hack Consulting](https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=5c69d0f8)
+  - [Senior Data Analyst, Scripbox](https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=5c69d0f8)
+  - [Clinical Data Analyst, HyrHub](https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=5c69d0f8)
+  - and 5 more postings
+- **[Low]** The most frequently requested skills are SQL (9 mentions), Data Analysis (7), ETL (7), and Python (6). _(n=9, skills)_
+  - [Senior Analyst – Pricing Strategy & Analytics, Python, Sql from 8 years, Cisco](https://www.adzuna.in/details/5970557610?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Engineer, VY SYSTEMS PRIVATE LIMITED](https://www.adzuna.in/details/5980745145?utm_medium=api&utm_source=5c69d0f8)
+  - [Business Analyst, Flexing It](https://www.adzuna.in/details/5983333856?utm_medium=api&utm_source=5c69d0f8)
+  - and 6 more postings
+- **[High]** About 32% of postings are for senior roles, indicating opportunities at multiple experience levels. _(n=106, demand)_
+  - [Data Analyst, Eurofins GSC IT DC](https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, Smiths Detection](https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, India’s first online school](https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=5c69d0f8)
+  - and 27 more postings
+- **[High]** Full-time roles account for 46 postings, while 60 postings did not specify contract type. _(n=106, demand)_
+  - [Data Analyst, Eurofins GSC IT DC](https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, Smiths Detection](https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=5c69d0f8)
+  - [Data Analyst, India’s first online school](https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=5c69d0f8)
+  - and 27 more postings
 
 ## Recommendations
 
 - **Job title:** Data Analyst
 - **Salary band:** 1,325,000 – 1,750,000 INR/yr (median 1,525,000; 8 postings)
-- **Lead skills:** SQL, ETL, Reporting, Python, BI
+- **Lead skills:** SQL, Data Analysis, ETL, Python, AI
 
 ## Run notes
 
-- Postings fetched: 150, analysed (deduped, relevant): 107
+- Postings fetched: 150, analysed (deduped, relevant): 106
 - Search plan: ['data analyst', 'business analyst data', 'analytics analyst', 'data analytics'] in 'Bangalore' (in), last 30 days
-- Salary audit: {'total': 107, 'disclosed': 8, 'predicted_excluded': 0, 'missing': 99, 'converted_hourly': 0, 'converted_monthly': 0}
-- Ungrounded skills dropped: 26
+- Salary audit: {'total': 106, 'disclosed': 8, 'predicted_excluded': 0, 'missing': 98, 'converted_hourly': 0, 'converted_monthly': 0}
+- Ungrounded skills dropped: 15
