@@ -88,3 +88,22 @@ def test_top_employers_use_merged_names():
     s = compute_stats(ps, "INR")
     assert s["unique_employers"] == 2
     assert s["top_employers"][0]["company"] == "Ryder" and s["top_employers"][0]["postings"] == 5
+
+
+def test_markdown_links_evidence_postings():
+    from scout.nodes.brief import to_markdown
+    ins = lambda ids: {"text": "T", "confidence": "High", "posting_count": len(ids), "basis": "demand",
+                       "evidence_ids": ids}
+    brief = {"role": "R", "location": "L", "summary": "S", "insights": [ins(list("abcde")), ins(["a"])],
+             "hiring_outlook": {"label": "Competitive", "reason": "r"},
+             "recommendations": {"job_title": "J", "top_skills": [], "salary_band": {
+                 "median": None, "note": "", "p25": None, "p75": None, "currency": "USD", "disclosed_count": 0}},
+             "run_notes": {"questions_and_answers": [], "postings_fetched": 5, "postings_analysed": 5,
+                           "search_plan": {}, "salary_audit": {}, "skills_dropped_ungrounded": 0,
+                           "broaden_steps": [], "assumptions": [], "api_errors": []}}
+    posts = {k: {"title": f"Dev [{k}]", "company": "Acme", "url": f"https://x/{k}"} for k in "abcd"}
+    md = to_markdown(brief, posts)
+    assert "  - [Dev \\[a\\], Acme](https://x/a)" in md   # brackets escaped
+    assert md.count("](https://x/") == 4                  # 3 capped + 1 for the second insight
+    assert "and 1 more posting\n" in md                    # "e" has no posting, so not counted
+    assert "](" not in to_markdown(brief)                  # no postings, no links
