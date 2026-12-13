@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { health, resumeRun, startRun } from './api'
+import { Alert } from './components/Alert'
 import { BriefView } from './components/BriefView'
 import { ClarifyCard } from './components/ClarifyCard'
 import { PlanCard } from './components/PlanCard'
@@ -13,6 +14,8 @@ interface Result {
   postings: Record<string, PostingRef>
 }
 
+type ApiStatus = 'checking' | 'ok' | 'warn' | 'down'
+
 export default function App() {
   const [threadId, setThreadId] = useState<string | null>(null)
   const [steps, setSteps] = useState<TraceStep[]>([])
@@ -21,11 +24,18 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [warning, setWarning] = useState<string | null>(null)
+  const [status, setStatus] = useState<ApiStatus>('checking')
 
   useEffect(() => {
     health()
-      .then((h) => !h.ok && setWarning(`Server is missing configuration: ${h.missing.join(', ')}`))
-      .catch(() => setWarning('Cannot reach the API server.'))
+      .then((h) => {
+        setStatus(h.ok ? 'ok' : 'warn')
+        if (!h.ok) setWarning(`Server is missing configuration: ${h.missing.join(', ')}`)
+      })
+      .catch(() => {
+        setStatus('down')
+        setWarning('Cannot reach the API server.')
+      })
   }, [])
 
   const onEvent = (e: AgentEvent) => {
@@ -57,52 +67,76 @@ export default function App() {
   }
   const resume = (value: unknown) => threadId && run(() => resumeRun(threadId, value, onEvent))
 
+  const idle = !result && !pause && !busy && steps.length === 0
+  const current = steps.length ? steps[steps.length - 1].node.replace(/_/g, ' ') : null
+
   return (
     <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-4">
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 font-bold text-white">TS</div>
-          <div>
-            <h1 className="font-bold text-ink">Talent Market Scout</h1>
-            <p className="text-xs text-slate-500">Evidence-backed hiring briefs from live job postings</p>
-          </div>
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-6xl items-baseline justify-between gap-4 px-4 py-4 sm:px-6">
+          <p className="font-serif text-lg">
+            Talent Market Scout
+            <span className="ml-3 hidden text-sm text-muted sm:inline">hiring briefs from live job postings</span>
+          </p>
+          <ApiStatusText status={status} />
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-6xl gap-6 px-6 py-8 lg:grid-cols-[1fr_280px]">
-        <div className="space-y-6">
-          {warning && <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{warning}</div>}
-          <RequestForm busy={busy} paused={!!pause} onSubmit={start} />
-          {error && <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{error}</div>}
-          {pause?.type === 'clarify' && (
-            <ClarifyCard key={steps.length} reason={pause.reason} questions={pause.questions} busy={busy} onAnswer={resume} />
-          )}
-          {pause?.type === 'approve_plan' && <PlanCard key={steps.length} plan={pause.plan} busy={busy} onApprove={resume} />}
-          {result && <BriefView brief={result.brief} markdown={result.markdown} postings={result.postings} />}
-          {busy && !result && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center gap-3 text-slate-600">
-                <span className="h-3 w-3 animate-ping rounded-full bg-brand-500" />
-                {steps.length ? `Working: ${steps[steps.length - 1].node.replace(/_/g, ' ')} done…` : 'Reading your request…'}
-              </div>
-              <div className="mt-4 space-y-2">
-                {[80, 95, 60].map((w) => (
-                  <div key={w} className="h-3 animate-pulse rounded bg-slate-100" style={{ width: `${w}%` }} />
-                ))}
-              </div>
-            </div>
-          )}
-          {!result && !pause && !busy && steps.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500">
-              Enter a role and location. If it is ambiguous, the agent will pause and ask; then you can review its search
-              plan before it fetches real postings.
-            </div>
-          )}
+      <main className="mx-auto max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_260px]">
+          <div className="min-w-0 space-y-8">
+            {warning && <Alert tone="warning" title="API not ready" message={warning} onDismiss={() => setWarning(null)} />}
+            <RequestForm busy={busy} paused={!!pause} onSubmit={start} />
+            {error && <Alert title="The run failed" message={error} onDismiss={() => setError(null)} />}
+            {pause?.type === 'clarify' && (
+              <ClarifyCard key={steps.length} reason={pause.reason} questions={pause.questions} busy={busy} onAnswer={resume} />
+            )}
+            {pause?.type === 'approve_plan' && <PlanCard key={steps.length} plan={pause.plan} busy={busy} onApprove={resume} />}
+            {result && <BriefView brief={result.brief} markdown={result.markdown} postings={result.postings} />}
+            {busy && !result && (
+              <section aria-live="polite" className="border-t border-line pt-6">
+                <p className="font-mono text-sm text-muted">
+                  {current ? `${current} — done. Next step running…` : 'Reading the request…'}
+                </p>
+                <div className="mt-5 space-y-3" aria-hidden>
+                  {[70, 100, 92, 55].map((w, i) => (
+                    <div
+                      key={i}
+                      className="h-2.5 animate-pulse bg-line/70 motion-reduce:animate-none"
+                      style={{ width: `${w}%` }}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+            {idle && (
+              <p className="max-w-prose border-t border-line pt-6 text-sm leading-relaxed text-muted">
+                The agent searches recent postings for the role, pulls out pay, skills and demand, and cites the postings
+                behind each claim. If the request is vague it stops to ask, and you can edit its search before it runs.
+              </p>
+            )}
+          </div>
+          <aside className="min-w-0 lg:sticky lg:top-8 lg:self-start">
+            <Trace steps={steps} running={busy} />
+          </aside>
         </div>
-        <aside className="lg:sticky lg:top-6 lg:self-start">
-          <Trace steps={steps} running={busy} />
-        </aside>
       </main>
     </div>
+  )
+}
+
+function ApiStatusText({ status }: { status: ApiStatus }) {
+  const map = {
+    checking: ['text-faint', 'checking api'],
+    ok: ['text-good', 'api ok'],
+    warn: ['text-warn', 'api: config missing'],
+    down: ['text-bad', 'api offline'],
+  } as const
+  const [color, label] = map[status]
+  return (
+    <span className={`shrink-0 font-mono text-xs ${color}`}>
+      <span aria-hidden>● </span>
+      {label}
+    </span>
   )
 }
