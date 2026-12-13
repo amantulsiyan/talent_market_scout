@@ -16,14 +16,47 @@ def _age_days(created: str, now: datetime) -> int | None:
         return None
 
 
+LEGAL_SUFFIXES = {"inc", "incorporated", "llc", "llp", "ltd", "limited", "pvt", "private", "plc", "corp",
+                  "corporation", "co", "company", "gmbh", "ag", "sa", "bv", "pty", "the"}
+
+
+def company_key(name: str) -> str:
+    """'Ryder System, Inc.' -> 'ryder system'; legal suffixes and punctuation dropped."""
+    words = re.findall(r"[a-z0-9&]+", name.lower())
+    while words and words[-1] in LEGAL_SUFFIXES:
+        words.pop()
+    if words and words[0] == "the":
+        words.pop(0)
+    return " ".join(words) or name.lower().strip()
+
+
+def employer_groups(names: list[str]) -> dict[str, str]:
+    """Map each raw company name to one display name, merging near-duplicates.
+
+    Two names merge when their keys match after dropping legal suffixes, or when one key is a
+    whole-word prefix of the other ('Ryder' and 'Ryder System'). The prefix rule needs the shorter
+    key to be at least 4 letters, so 'AB' never swallows 'AB InBev'. The display name is the
+    most frequent raw spelling in the group."""
+    keys = Counter(company_key(n) for n in names if n and n.lower() != "unknown")
+    root: dict[str, str] = {}
+    for k in sorted(keys, key=len):  # shortest first, so prefixes become the roots
+        root[k] = next((r for r in root.values() if len(r) >= 4 and k.startswith(r + " ")), k)
+    spellings: dict[str, Counter] = defaultdict(Counter)
+    for n in names:
+        spellings[root.get(company_key(n), company_key(n))][n] += 1
+    display = {r: c.most_common(1)[0][0] for r, c in spellings.items()}
+    return {n: display[root.get(company_key(n), company_key(n))] for n in set(names)}
+
+
 def dedupe(postings: list[dict]) -> tuple[list[dict], int]:
     """Dedupe by Adzuna id, then by normalized (title, company, location), then by
     (company, description opening) to collapse one employer's templated reposts."""
     seen_ids, seen_keys, seen_text, out = set(), set(), set(), []
     for p in postings:
-        key = (re.sub(r"\W+", " ", p["title"].lower()).strip(), p["company"].lower(), p["location"].lower())
+        company = company_key(p["company"])
+        key = (re.sub(r"\W+", " ", p["title"].lower()).strip(), company, p["location"].lower())
         desc = re.sub(r"\W+", " ", p.get("description", "").lower()).strip()[:200]
-        text_key = (p["company"].lower(), desc) if len(desc) > 60 else None
+        text_key = (company, desc) if len(desc) > 60 else None
         if p["id"] in seen_ids or key in seen_keys or (text_key and text_key in seen_text):
             continue
         seen_ids.add(p["id"])
@@ -58,9 +91,10 @@ def compute_stats(postings: list[dict], currency: str) -> dict:
         else:
             buckets["31d+"] += 1
 
+    canon = employer_groups([p["company"] for p in postings])
     by_company: dict[str, list[str]] = defaultdict(list)
     for p in postings:
-        by_company[p["company"]].append(p["id"])
+        by_company[canon[p["company"]]].append(p["id"])
     top = sorted(by_company.items(), key=lambda kv: -len(kv[1]))[:10]
 
     senior_ids = [p["id"] for p in postings if SENIOR_RE.search(p["title"])]
