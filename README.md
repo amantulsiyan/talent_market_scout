@@ -26,9 +26,32 @@ python -m venv .venv
 pip install -r requirements.txt
 cp .env.example .env              # fill OPENAI_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
 python cli.py "Engineer, Texas"   # terminal: answers the pauses interactively
-streamlit run app.py              # web UI
-pytest -q                         # 12 tests, no API keys needed
+pytest -q                         # 15 tests, no API keys needed
 ```
+
+**Web app (React + FastAPI)**, in two terminals:
+```bash
+uvicorn api.main:app --port 8000                  # API
+cd web && npm install && npm run dev              # UI at http://localhost:5173 (proxies /api to :8000)
+```
+`app.py` is an older single-file Streamlit UI, kept as a fallback (`streamlit run app.py`).
+
+### Architecture of the web app
+```
+React (Vite, TS, Tailwind) ──POST /api/runs──────────▶ FastAPI ──▶ LangGraph graph
+        ▲                  ──POST /api/runs/{id}/resume─▶    │        │
+        └──── NDJSON stream: node · interrupt · done ◀───────┘   checkpointer (Postgres)
+```
+- `POST /api/runs` starts a run and streams one JSON line per graph step (`stream_mode="updates"`),
+  ending with an `interrupt` event (the pause payload) or a `done` event (the brief plus the evidence
+  postings).
+- `POST /api/runs/{thread_id}/resume` sends `Command(resume=value)` on the same thread. Because the
+  state lives in the checkpointer, a pause survives API restarts.
+- `GET /api/runs/{thread_id}`, `GET /api/health` and `GET /api/graph` are also available. The rate
+  limit is `RUNS_PER_HOUR` per IP, and CORS origins come from `FRONTEND_ORIGINS`.
+- Frontend components (`web/src/components`): `RequestForm`, `ClarifyCard` (first pause), `PlanCard`
+  (second pause, editable), `Trace` (live node stream) and `BriefView` (outlook, stats, skills, insights
+  with expandable evidence links, run notes, JSON/Markdown download).
 Adzuna keys are free at https://developer.adzuna.com. Optional settings: `GROQ_API_KEY` (cross-provider
 fallback), `DATABASE_URL` (Postgres/Neon for a persistent checkpointer and store; without it, in-memory
 versions are used), and `MODEL_SMART` / `MODEL_FAST`.
@@ -130,7 +153,9 @@ update state.
 
 ## Project layout
 ```
-app.py            Streamlit UI (pauses, live trace, evidence links, downloads)
+api/main.py       FastAPI: streaming run/resume endpoints around the graph
+web/              React + TypeScript + Tailwind frontend (Vite)
+app.py            Streamlit fallback UI
 cli.py            Terminal runner; generates samples/
 scout/graph.py    StateGraph wiring
 scout/state.py    Typed state       scout/schemas.py  Pydantic models
@@ -138,7 +163,7 @@ scout/nodes/      intake (+clarify), search (plan/approve/fetch/dedupe/broaden),
 scout/tools/      adzuna.py (@tool)
 scout/stats.py, salary.py, skills_alias.py, outlook.py, prompts.py, llm.py, persistence.py
 samples/          clear_data_analyst_bangalore/, ambiguous_engineer_texas/
-tests/            deterministic unit tests + graph tests with a fake LLM and fake API
+tests/            unit tests, graph tests and API tests (fake LLM and fake jobs API)
 ```
 
 ## Known limitations
