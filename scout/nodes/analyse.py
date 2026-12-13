@@ -5,7 +5,7 @@ from langgraph.types import Send
 from scout import config, prompts
 from scout.llm import LLMUnavailable, structured
 from scout.schemas import BatchSkills, SkillClusters
-from scout.skills_alias import grounded, merge
+from scout.skills_alias import grounded, looks_like_title, merge
 from scout.stats import compute_stats
 
 
@@ -51,7 +51,7 @@ def analyse_batch(state) -> dict:
         if p is None:
             continue  # hallucinated id
         text_p = f"{p['title']} {p['description']}"
-        keep = [s for s in item.skills if grounded(s, text_p)]
+        keep = [s for s in item.skills if grounded(s, text_p) and not looks_like_title(s, p["title"])]
         dropped += len(item.skills) - len(keep)
         skills[p["id"]] = keep
     return {"batch_results": [{"batch_id": state["batch_id"], "skills": skills, "dropped": dropped}],
@@ -61,6 +61,10 @@ def analyse_batch(state) -> dict:
 def merge_skills(state) -> dict:
     """Alias map first (deterministic), then an LLM pass that clusters remaining variants."""
     batches = state.get("batch_results", [])
+    # Drop "skills" that just restate the requested role ("Registered Nurse" in a nurse search).
+    role = state.get("request", {}).get("role", "")
+    batches = [{**b, "skills": {pid: [s for s in ss if not looks_like_title(s, role)]
+                                for pid, ss in b.get("skills", {}).items()}} for b in batches]
     first = merge(batches)
     names = list(first)[:120]
     if len(names) < 2:

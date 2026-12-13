@@ -41,6 +41,14 @@ def grounded(skill: str, text: str) -> bool:
     return any(alias in t for alias, c in ALIASES.items() if c == canon and len(alias) > 2)
 
 
+def looks_like_title(skill: str, posting_title: str) -> bool:
+    """A multi-word 'skill' that is really a job title: it ends with a role noun from the posting's
+    title ("Staff Nurse" in a "Registered Nurse - ICU" ad, "AZ Delivery Driver" in an "AZ Driver" ad)."""
+    s = re.findall(r"[a-z]+", skill.lower())
+    t = set(re.findall(r"[a-z]+", posting_title.lower()))
+    return len(s) >= 2 and s[-1] in t
+
+
 def merge(batch_results: list[dict], extra_aliases: dict[str, str] | None = None) -> dict:
     """batch_results: [{posting_id: [skills]}] -> {canonical: {count, evidence_ids}}.
     A posting counts once per skill, even if it lists several variants of it."""
