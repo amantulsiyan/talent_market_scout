@@ -148,6 +148,13 @@ def write_brief(state) -> dict:
 SOURCES_PER_INSIGHT = 3
 
 
+def cited_sources(brief: dict, postings: list[dict]) -> dict[str, dict]:
+    """Posting id -> {title, company, location, url} for every posting an insight cites."""
+    ids = {i for ins in brief["insights"] for i in ins["evidence_ids"]}
+    return {p["id"]: {"title": p["title"], "company": p["company"], "location": p["location"], "url": p["url"]}
+            for p in postings if p["id"] in ids}
+
+
 def _md_text(s: str) -> str:
     """Escape characters that would break a Markdown link label."""
     return s.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")

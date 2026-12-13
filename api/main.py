@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field
 
 from scout import config
 from scout.graph import build_graph
+from scout.nodes.brief import cited_sources
 
 RUNS_PER_HOUR = int(os.getenv("RUNS_PER_HOUR", "5"))
 
@@ -99,11 +100,8 @@ def _final(cfg) -> dict:
     v = snap.values
     if not v.get("brief"):
         return {"type": "error", "message": "Run ended without a brief"}
-    ids = {i for ins in v["brief"]["insights"] for i in ins["evidence_ids"]}
-    postings = {p["id"]: {"title": p["title"], "company": p["company"], "location": p["location"],
-                          "url": p["url"]} for p in v.get("postings", []) if p["id"] in ids}
     return {"type": "done", "brief": v["brief"], "markdown": v.get("brief_markdown", ""),
-            "postings": postings}
+            "postings": cited_sources(v["brief"], v.get("postings", []))}
 
 
 def _stream(inp, thread_id: str):
