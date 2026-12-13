@@ -80,7 +80,7 @@ export function BriefView({ brief, markdown, postings }: Props) {
         <p className="label">Market brief</p>
         <div className="flex gap-4 text-sm">
           <button
-            onClick={() => download('brief.json', JSON.stringify(brief, null, 2), 'application/json')}
+            onClick={() => download('brief.json', JSON.stringify({ ...brief, sources: postings }, null, 2), 'application/json')}
             className="font-semibold text-accent underline underline-offset-4 hover:text-ink"
           >
             Download JSON
