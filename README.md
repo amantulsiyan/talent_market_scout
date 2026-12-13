@@ -91,6 +91,7 @@ python -m evals.run --grounding   # also runs 5 full briefs and checks every num
 
 Last clarify run (14 Dec 2026, `gpt-4.1`): 29/30 correct, precision 0.94, recall 1.00. The one miss: the agent asked about
 "Salesforce Administrator, remote, United States", which is specific enough to search.
+Last grounding run (same day): 5/5 live briefs had every number traceable to the computed stats.
 
 > [!TIP]
 > Adzuna keys are free at [developer.adzuna.com](https://developer.adzuna.com).
