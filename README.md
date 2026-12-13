@@ -19,6 +19,10 @@ Every number in it links to a real posting.
 
 </div>
 
+![Talent Market Scout web app showing a finished market brief for "Data Analyst, Bangalore": outlook score, postings analysed, median pay, top skills, findings with confidence tags and source links, and the live run log](docs/web-app.png)
+
+<sub>A finished brief for "Data Analyst, Bangalore" in the live app (14 Dec 2026). Each finding's <b>sources</b> link opens the postings behind it.</sub>
+
 ---
 
 ## ✨ Highlights
@@ -246,7 +250,7 @@ Thresholds, the dedupe keys, the broadening ladder and the reasoning behind each
 ├── samples/             clear_data_analyst_bangalore/ · ambiguous_engineer_texas/
 ├── evals/               labelled requests, clarify and grounding scorers, live runner
 ├── tests/               unit, graph and API tests (fake LLM and fake jobs API)
-└── docs/                architecture diagram
+└── docs/                architecture diagram, web app screenshot
 ```
 
 ---
