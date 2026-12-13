@@ -11,7 +11,7 @@ import scout.nodes.search as search_mod
 import scout.tools.adzuna as adzuna
 from scout.graph import build_graph
 from scout.schemas import (BatchSkills, BriefDraft, ClarifyQuestion, ClarityCheck, HiringRequest,
-                           InsightDraft, MarketBrief, PostingSkills, SearchPlan, SkillClusters)
+                           InsightDraft, MarketBrief, PayCheck, PostingSkills, SearchPlan, SkillClusters)
 
 
 def fake_structured(schema, messages, tier="fast", notes=None):
@@ -34,6 +34,8 @@ def fake_structured(schema, messages, tier="fast", notes=None):
         return BatchSkills(items=[PostingSkills(posting_id=i, skills=["SQL", "Postgres"]) for i in ids])
     if schema is SkillClusters:
         return SkillClusters(groups=[])
+    if schema is PayCheck:
+        return PayCheck(plausible="99999" not in text, reason="test")
     if schema is BriefDraft:
         return BriefDraft(summary="s", insights=[InsightDraft(text="t", basis="demand"),
                                                  InsightDraft(text="pay", basis="compensation")],
@@ -117,6 +119,22 @@ def test_too_few_postings_broadens_twice_then_continues(patched):
     n = out["brief"]["run_notes"]["postings_analysed"]
     assert n < 30  # still below the threshold after 2 retries, yet the run finished
     assert all(i["confidence"] != "High" for i in out["brief"]["insights"])
+
+
+def test_implausible_pay_is_flagged_low(patched, monkeypatch):
+    patched(60)
+    import scout.nodes.brief as b
+    real = b.structured
+
+    def flag_pay(schema, messages, tier="fast", notes=None):
+        if schema is PayCheck:
+            return PayCheck(plausible=False, reason="order of magnitude too low")
+        return real(schema, messages, tier, notes)
+    monkeypatch.setattr(b, "structured", flag_pay)
+    _, _, out = run("Data Analyst, Austin")
+    band = out["brief"]["recommendations"]["salary_band"]
+    assert band["note"].startswith("Unreliable") and band["median"] is not None  # numbers kept, flagged
+    assert all(i["confidence"] == "Low" for i in out["brief"]["insights"] if i["basis"] == "compensation")
 
 
 def test_large_volume_is_batched(patched):

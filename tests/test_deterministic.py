@@ -44,6 +44,14 @@ def test_skills_merge_once_per_posting():
     assert not grounded("Kubernetes", "excel reports")
 
 
+def test_title_like_skills_are_detected():
+    from scout.skills_alias import looks_like_title
+    assert looks_like_title("Staff Nurse", "Registered Nurse - ICU")
+    assert looks_like_title("AZ Delivery Driver", "AZ Driver")
+    assert not looks_like_title("Dialysis", "Registered Nurse")
+    assert not looks_like_title("Python", "Python Developer")  # single word kept
+
+
 def test_confidence_rules():
     assert confidence(40) == "High" and confidence(40, mixed=True) == "Medium"
     assert confidence(12) == "Medium" and confidence(3) == "Low"
