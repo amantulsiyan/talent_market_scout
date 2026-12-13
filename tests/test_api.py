@@ -42,6 +42,11 @@ def test_resume_when_not_paused_is_409(client):
     assert client.post(f"/api/runs/{thread}/resume", json={"value": True}).status_code == 409
 
 
+def test_origins_parsing():
+    assert api_main._origins(" https://a.vercel.app/ ,http://localhost:5173  # note") == [
+        "https://a.vercel.app", "http://localhost:5173"]
+
+
 def test_rate_limit(client, monkeypatch):
     monkeypatch.setattr(api_main, "RUNS_PER_HOUR", 1)
     with client.stream("POST", "/api/runs", json={"request": "Data Analyst, Austin", "auto_approve": True}) as r:

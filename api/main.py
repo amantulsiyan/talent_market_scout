@@ -29,10 +29,16 @@ from scout.graph import build_graph
 
 RUNS_PER_HOUR = int(os.getenv("RUNS_PER_HOUR", "5"))
 
+def _origins(raw: str) -> list[str]:
+    """Comma-separated origins; tolerant of spaces, trailing slashes and a pasted '# comment'."""
+    raw = raw.split("#", 1)[0]
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+
 app = FastAPI(title="Talent Market Scout API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173").split(",")],
+    allow_origins=_origins(os.getenv("FRONTEND_ORIGINS", "http://localhost:5173")),
     allow_methods=["*"], allow_headers=["*"],
 )
 
