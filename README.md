@@ -31,7 +31,7 @@ Every number links to a real posting.
 |---|---|
 | ⏸️ **Pauses for a human** | Ambiguous requests trigger clarifying questions, and no API calls are made until you approve the search plan. Both pauses use LangGraph's `interrupt()`. |
 | 📊 **Code computes the numbers** | The LLM writes prose only. Counts, salary bands, confidence tags and the hiring outlook all come from plain, tested Python. |
-| 🔗 **Every claim has evidence** | Each insight carries `posting_count` and `evidence_ids`, and the UI turns those into links to the source postings. |
+| 🔗 **Every claim has evidence** | Each insight carries `posting_count` and `evidence_ids`, and the UI turns those into links to the source postings. The links carry into the downloads too. |
 | ⚡ **Parallel analysis** | Skill extraction fans out in batches of 50 through `Send` and a reducer merges the results. It has been tested with 300 postings. |
 | 🛟 **LLM failures don't stop a run** | Failed calls go through retry → the other OpenAI tier → Groq → a deterministic fallback. |
 | 💾 **Survives restarts** | A Postgres checkpointer keeps paused runs resumable on the same `thread_id`. |
@@ -141,7 +141,7 @@ Last grounding run (same day): 5/5 live briefs had every number traceable to the
 4. **Fetch.** The model calls the `search_jobs` tool. Results are deduplicated and filtered for relevance.
 5. **Enough postings?** If there are fewer than 30, the agent broadens the search and tries again, at most twice. If it still falls short, it continues and says so in the brief.
 6. **Analyse.** Stats are computed in Python, and skills are extracted by the LLM in parallel batches of 50.
-7. **Brief.** The result is a Pydantic `MarketBrief`, rendered as JSON and Markdown.
+7. **Brief.** The result is a Pydantic `MarketBrief`, rendered as JSON and Markdown. The Markdown lists up to three source postings under each insight, linked to the original job ad.
 
 <details>
 <summary><b>🧭 Graph definition (Mermaid)</b></summary>
@@ -180,7 +180,7 @@ All routing happens in conditional edges (`route_clarity`, `route_enough`, `fan_
 - `ClarifyCard`: the first pause
 - `PlanCard`: the second pause, editable
 - `Trace`: the live node stream
-- `BriefView`: outlook, stats, skills, insights with expandable evidence, run notes, and JSON/Markdown download
+- `BriefView`: outlook, stats, skills, insights with expandable evidence, run notes, and JSON/Markdown download. The JSON download adds a `sources` map from each cited posting ID to its title, company, location and URL
 
 <details>
 <summary><b>🗂 Graph state (<code>scout/state.py</code>)</b></summary>
