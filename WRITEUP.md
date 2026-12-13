@@ -69,10 +69,62 @@ That is what happens when the free-tier server sleeps between a question and its
 - **Country coverage** is limited to Adzuna's 19 countries; elsewhere (e.g. Dubai) the agent explains
   instead of answering. Real Adzuna 503s during rehearsal were retried, then reported, without a crash.
 
+## Design decisions
+
+### The LLM writes words; code computes numbers
+Counts, recency, top employers, salary median and IQR, disclosure rate and skill counts all come from `scout/stats.py` and `scout/salary.py`. The brief prompt receives those stats and is told to cite only them.
+
+### Confidence is set by rules in code, not by the model
+`scout/outlook.py` tags each insight according to how many postings support it:
+
+| Tag | Rule | Reasoning |
+|---|---|---|
+| 🟢 **High** | n ≥ 30 | Large enough that one employer or outlier can't swing the figure |
+| 🟡 **Medium** | 10 ≤ n < 30 | Shows the direction; share it with a caveat |
+| 🔴 **Low** | n < 10 | Anecdotal |
+
+Salary insights drop one level when the spread is wide (IQR/median > 0.6). A salary band needs at least 5 disclosed salaries.
+
+### The hiring outlook is a 0–5 score with visible inputs
+
+| Signal | Points |
+|---|---|
+| Volume ≥ 30 / ≥ 100 | +1 / +2 |
+| ≥ 30 unique employers | +1 |
+| ≥ 40% posted in the last 7 days | +1 |
+| ≥ 40% senior titles | +1 |
+
+**≥ 4** → Hard to fill · **2–3** → Competitive · **0–1** → Favourable. The LLM writes only the one-line reason.
+
+### Salary normalisation
+Each salary's midpoint is annualised. The pay period is inferred from the size of the amount, with thresholds per currency: hourly ×2080, monthly ×12. Adzuna's *predicted* salaries are excluded because they are estimates, not employer data. Every conversion and exclusion is counted in the salary audit. Pay is reported in the local currency with no FX conversion.
+
+### Skills are grounded in the posting text
+A skill is kept only if it actually appears in that posting's text. Skills are then canonicalised with an alias map followed by an LLM clustering pass (`Postgres` → `PostgreSQL`), and counted once per posting.
+
+### Dedupe and broadening
+- **Dedupe** uses three keys in turn: Adzuna id, then `(title, company, location)`, then `(company, opening description text)`. The last key collapses one employer's templated reposts.
+- **Broadening** follows a fixed, logged ladder:
+  1. Drop seniority, widen to 60 days and add the generic head title.
+  2. Widen to the whole country and 90 days.
+
+### Model routing and fallbacks
+`MODEL_SMART` handles clarify, plan and brief, where judgment matters. `MODEL_FAST` handles intake and batch skill extraction, which are high volume. When a call fails, the chain is:
+
+```
+retry with validation error → other OpenAI tier → Groq → deterministic fallback
+```
+
+The last step is a template brief built from the stats.
+
+### Persistence
+The checkpointer (Postgres when `DATABASE_URL` is set, otherwise `MemorySaver`) keeps paused runs resumable. A LangGraph Store remembers each user's currency preference between runs.
+
 ## What's next
 - Fetch full job descriptions (where the publisher's terms allow), or add a second source, to fix skill counts.
 - Calibrate the outlook against real time-to-fill data, which Joveo has and I don't.
 - Compare markets side by side ("Pune vs Bangalore") as a second graph entry point that reuses the nodes.
-- Add an eval set of 30 labelled requests that scores clarify precision and brief grounding in CI.
+- Grow the eval set (now 30 labelled requests in `evals/`; clarify precision 0.94, recall 1.00) and run the
+  grounding check on a schedule, since it needs live job data and cannot run in CI.
 - A candidate-facing extension: parse a resume, then rank matching postings from a crawled database of
   company career pages with embeddings and a reranker, refreshed every 6 hours.
