@@ -59,6 +59,11 @@ class SkillClusters(BaseModel):
     groups: list[SkillGroup] = Field(description="Only groups with 2+ variants")
 
 
+class PayCheck(BaseModel):
+    plausible: bool = Field(description="True if the annual band is believable for this role and place")
+    reason: str = Field(description="One sentence; if implausible, what looks wrong (e.g. too low, mixed units)")
+
+
 class InsightDraft(BaseModel):
     text: str = Field(description="One specific finding that cites numbers from the stats")
     basis: Literal["demand", "recency", "employers", "compensation", "skills"]
