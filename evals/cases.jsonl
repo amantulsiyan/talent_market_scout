@@ -1,0 +1,30 @@
+{"id": "c01", "request": "Data Analyst, Bangalore", "should_clarify": false, "grounding": true, "why": "Specific role and city"}
+{"id": "c02", "request": "Senior Backend Engineer (Java), Pune", "should_clarify": false, "grounding": true, "why": "Specific role, stack, seniority and city"}
+{"id": "c03", "request": "Registered Nurse, Houston", "should_clarify": false, "grounding": true, "why": "Licensed role, specific city"}
+{"id": "c04", "request": "Truck Driver CDL-A, Dallas", "should_clarify": false, "grounding": true, "why": "Specific role and city"}
+{"id": "c05", "request": "Accountant, London", "should_clarify": false, "grounding": true, "why": "Common, well-defined role and city"}
+{"id": "c06", "request": "React Frontend Developer, Hyderabad", "should_clarify": false, "why": "Specific stack and city"}
+{"id": "c07", "request": "Machine Learning Engineer, San Francisco", "should_clarify": false, "why": "Specific role and city"}
+{"id": "c08", "request": "Payroll Specialist, Toronto", "should_clarify": false, "why": "Specific role and city"}
+{"id": "c09", "request": "Warehouse Associate, Chicago", "should_clarify": false, "why": "Specific role and city"}
+{"id": "c10", "request": "Product Manager, Bengaluru", "should_clarify": false, "why": "Well-known role, city alias"}
+{"id": "c11", "request": "DevOps Engineer, Sydney", "should_clarify": false, "why": "Specific engineering discipline"}
+{"id": "c12", "request": "Pharmacist, Manchester", "should_clarify": false, "why": "Licensed role, specific city"}
+{"id": "c13", "request": "Customer Support Executive, Noida", "should_clarify": false, "why": "Specific role and city"}
+{"id": "c14", "request": "Electrician, Phoenix", "should_clarify": false, "why": "Skilled trade, specific city"}
+{"id": "c15", "request": "Salesforce Administrator, remote, United States", "should_clarify": false, "why": "Specific role; remote across a country is a valid scope"}
+{"id": "c16", "request": "Engineer, Texas", "should_clarify": true, "why": "Engineer spans software, civil, mechanical, electrical"}
+{"id": "c17", "request": "Manager, Mumbai", "should_clarify": true, "why": "Manager of what function"}
+{"id": "c18", "request": "Developer", "should_clarify": true, "why": "No location and a broad role"}
+{"id": "c19", "request": "Data Analyst", "should_clarify": true, "why": "No location"}
+{"id": "c20", "request": "Consultant, India", "should_clarify": true, "why": "Broad role across a whole country"}
+{"id": "c21", "request": "Analyst, New York", "should_clarify": true, "why": "Analyst could be data, financial, business, security"}
+{"id": "c22", "request": "Designer, Berlin", "should_clarify": true, "why": "UX, graphic, interior, fashion"}
+{"id": "c23", "request": "Someone for my team in the south", "should_clarify": true, "why": "Neither role nor location is usable"}
+{"id": "c24", "request": "Associate, Delhi", "should_clarify": true, "why": "Associate is a level, not a role"}
+{"id": "c25", "request": "Technician, California", "should_clarify": true, "why": "Technician spans many trades"}
+{"id": "c26", "request": "Specialist, Chennai", "should_clarify": true, "why": "Specialist in what"}
+{"id": "c27", "request": "Officer, London", "should_clarify": true, "why": "Police, compliance, loan, marketing officer"}
+{"id": "c28", "request": "Lead, Gurgaon", "should_clarify": true, "why": "Lead of what"}
+{"id": "c29", "request": "Hiring in Springfield", "should_clarify": true, "why": "No role; Springfield exists in many US states"}
+{"id": "c30", "request": "Executive, Kolkata", "should_clarify": true, "why": "Sales, marketing, operations executive"}
