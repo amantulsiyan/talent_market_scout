@@ -1,16 +1,16 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore, India",
-  "summary": "The Data Analyst job market in Bangalore is active, with 107 postings from 86 unique employers in the latest sample. Salary data is limited, with only 8 postings disclosing pay, but the median offered is INR 1,525,000 annually. The market is competitive, with a significant share of recent postings and a notable proportion of senior roles.",
+  "summary": "The Data Analyst job market in Bangalore is active, with 107 postings from 86 unique employers in the recent period. While demand is steady and a significant share of postings are for senior roles, salary transparency is low, with only 8 out of 107 postings disclosing pay details.",
   "insights": [
     {
-      "text": "There are 107 Data Analyst job postings in Bangalore, indicating strong demand for this role.",
+      "text": "There are 107 Data Analyst job postings in Bangalore, indicating a healthy level of demand for this role.",
       "basis": "demand",
       "confidence": "High",
       "posting_count": 107,
       "evidence_ids": [
-        "5983734064",
         "5969568911",
+        "5983734064",
         "5989783492",
         "5987239980",
         "5972370915",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "text": "38 out of 107 postings (35.5%) were listed in the past 7 days, showing high recent hiring activity.",
+      "text": "38 postings (35.5%) were listed in the past 7 days, showing recent and ongoing hiring activity.",
       "basis": "recency",
       "confidence": "High",
       "posting_count": 38,
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "text": "86 unique employers are currently hiring for Data Analyst positions in Bangalore, reflecting a broad employer base.",
+      "text": "86 unique employers are currently hiring for Data Analyst positions, with Amazon leading at 5 postings.",
       "basis": "employers",
       "confidence": "High",
       "posting_count": 107,
@@ -96,37 +96,14 @@
         "5991347751",
         "5991329097",
         "5991347491",
-        "5983734064",
-        "5996767200",
         "5969568911",
-        "5988869393"
+        "5988869393",
+        "5983734064",
+        "5996767200"
       ]
     },
     {
-      "text": "Amazon leads with 5 postings, followed by Cisco and Natwest Group with 3 each among top employers.",
-      "basis": "employers",
-      "confidence": "High",
-      "posting_count": 107,
-      "evidence_ids": [
-        "5990725079",
-        "5990725336",
-        "5990725171",
-        "5990725273",
-        "6002218535",
-        "6001461608",
-        "5984919010",
-        "5970557610",
-        "5991347751",
-        "5991329097",
-        "5991347491",
-        "5983734064",
-        "5996767200",
-        "5969568911",
-        "5988869393"
-      ]
-    },
-    {
-      "text": "Only 8 out of 107 postings disclosed salary, with a median annual compensation of INR 1,525,000 and a 25th\u201375th percentile range from INR 1,325,000 to INR 1,750,000.",
+      "text": "Only 8 out of 107 postings (7.5%) disclosed salary information, making compensation data limited and potentially unrepresentative.",
       "basis": "compensation",
       "confidence": "Low",
       "posting_count": 8,
@@ -142,11 +119,29 @@
       ]
     },
     {
-      "text": "SQL (8 mentions), ETL (7), and Python (5) are the most frequently requested technical skills for Data Analyst roles in this market.",
-      "basis": "skills",
+      "text": "The disclosed annual salary for Data Analyst roles ranges from \u20b91,325,000 (25th percentile) to \u20b91,750,000 (75th percentile), with a median of \u20b91,525,000, but this is based on a small sample of 8 postings.",
+      "basis": "compensation",
       "confidence": "Low",
       "posting_count": 8,
       "evidence_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5967974292",
+        "5993596793",
+        "5996474932",
+        "5980745145",
+        "5981042737"
+      ]
+    },
+    {
+      "text": "Top skills requested include SQL (10 mentions), ETL (8), Reporting (7), and Python (6), highlighting the technical expertise employers seek.",
+      "basis": "skills",
+      "confidence": "Medium",
+      "posting_count": 10,
+      "evidence_ids": [
+        "5970557610",
+        "5980717962",
         "5980745145",
         "5983333856",
         "5983734064",
@@ -158,13 +153,13 @@
       ]
     },
     {
-      "text": "31.8% of postings are for senior-level roles, indicating opportunities across experience levels.",
+      "text": "About 31.8% of postings are for senior-level roles, suggesting opportunities for experienced analysts as well as entry-level candidates.",
       "basis": "demand",
       "confidence": "High",
       "posting_count": 107,
       "evidence_ids": [
-        "5983734064",
         "5969568911",
+        "5983734064",
         "5989783492",
         "5987239980",
         "5972370915",
@@ -210,14 +205,14 @@
     "top_skills": [
       "SQL",
       "ETL",
+      "Reporting",
       "Python",
-      "Artificial Intelligence",
-      "ELT"
+      "BI"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "The market is competitive due to high recent posting activity, a large number of unique employers, and a significant share of senior roles.",
+    "reason": "Strong recent posting activity and a large number of unique employers indicate a competitive hiring environment.",
     "score": 3,
     "signals": {
       "postings": 107,
@@ -241,7 +236,7 @@
       "max_days_old": 30,
       "target_postings": 150,
       "seniority": null,
-      "rationale": "These search strings cover the most common titles for data analyst roles in Bangalore, India, maximizing relevant job matches."
+      "rationale": "These search strings cover the most common titles for data analyst roles in Bangalore, India, maximizing relevant job postings."
     },
     "broaden_steps": [],
     "postings_fetched": 150,
@@ -254,10 +249,10 @@
       "converted_hourly": 0,
       "converted_monthly": 0
     },
-    "skills_dropped_ungrounded": 2,
+    "skills_dropped_ungrounded": 26,
     "api_errors": [],
     "llm_notes": [
-      "Skill variants merged: AI\u2192Artificial Intelligence, Agentic AI\u2192Artificial Intelligence, BI\u2192Business Intelligence, Data Modelling\u2192Data Modeling, Gen AI\u2192Artificial Intelligence, LLM\u2192Artificial Intelligence"
+      "Skill variants merged: Agentic AI\u2192AI, Artificial Intelligence\u2192AI, BI/reporting tools\u2192BI, Business Intelligence\u2192BI, DAX\u2192Power BI, Dashboards\u2192Reporting, Data Modelling\u2192Data Modeling, Data Models\u2192Data Modeling, Data Quality Checks\u2192Data Quality, Data Warehouses\u2192Data Warehousing, ETL mappings\u2192ETL, Gen AI\u2192AI, LLM\u2192AI, Modelling\u2192Data Modeling, PL/SQL\u2192SQL, Power Query\u2192Power BI, Reports\u2192Reporting, Spark SQL\u2192SQL"
     ]
   }
 }
