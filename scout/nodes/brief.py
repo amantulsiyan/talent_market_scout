@@ -145,7 +145,17 @@ def write_brief(state) -> dict:
     return {"brief": brief.model_dump()}
 
 
-def to_markdown(b: dict) -> str:
+SOURCES_PER_INSIGHT = 3
+
+
+def _md_text(s: str) -> str:
+    """Escape characters that would break a Markdown link label."""
+    return s.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
+
+
+def to_markdown(b: dict, postings: dict[str, dict] | None = None) -> str:
+    """Render the brief. With `postings` (id -> posting), each insight lists links to the postings behind it."""
+    postings = postings or {}
     r, o, rn = b["recommendations"], b["hiring_outlook"], b["run_notes"]
     band = r["salary_band"]
     pay = (f"{band['p25']:,.0f} – {band['p75']:,.0f} {band['currency']}/yr (median {band['median']:,.0f}; "
@@ -156,6 +166,12 @@ def to_markdown(b: dict) -> str:
              f"**Hiring outlook: {o['label']}** — {o['reason']}", "", "## Insights", ""]
     for i in b["insights"]:
         lines.append(f"- **[{i['confidence']}]** {i['text']} _(n={i['posting_count']}, {i['basis']})_")
+        refs = [postings[x] for x in i["evidence_ids"] if x in postings and postings[x].get("url")]
+        for p in refs[:SOURCES_PER_INSIGHT]:
+            lines.append(f"  - [{_md_text(p['title'])}, {_md_text(p['company'])}]({p['url']})")
+        if len(refs) > SOURCES_PER_INSIGHT:
+            extra = len(refs) - SOURCES_PER_INSIGHT
+            lines.append(f"  - and {extra} more posting{'s' if extra > 1 else ''}")
     lines += ["", "## Recommendations", "", f"- **Job title:** {r['job_title']}", f"- **Salary band:** {pay}",
               f"- **Lead skills:** {', '.join(r['top_skills']) or 'n/a'}", "", "## Run notes", ""]
     if rn["questions_and_answers"]:
@@ -177,4 +193,5 @@ def render(state, *, store: BaseStore = None) -> dict:
     cur = state["request"].get("currency")
     if store is not None and state.get("user_id") and cur:
         store.put(("prefs", state["user_id"]), "defaults", {"currency": cur.upper()})
-    return {"brief_markdown": to_markdown(state["brief"])}
+    postings = {p["id"]: p for p in state.get("postings", [])}
+    return {"brief_markdown": to_markdown(state["brief"], postings)}
