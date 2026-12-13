@@ -11,6 +11,7 @@ import uuid
 from langgraph.types import Command
 
 from scout.graph import build_graph
+from scout.nodes.brief import cited_sources
 
 
 def ask_clarify(payload: dict) -> dict:
@@ -64,7 +65,9 @@ def main():
     print("\n" + md)
     out = pathlib.Path(args.out or f"runs/{cfg['configurable']['thread_id']}")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "brief.json").write_text(json.dumps(result["brief"], indent=2), encoding="utf-8")
+    # Same `sources` map the web app adds to its JSON download: cited posting id -> title, company, url.
+    sources = cited_sources(result["brief"], result.get("postings", []))
+    (out / "brief.json").write_text(json.dumps({**result["brief"], "sources": sources}, indent=2), encoding="utf-8")
     (out / "brief.md").write_text(md, encoding="utf-8")
     qa = result["brief"]["run_notes"]["questions_and_answers"]
     (out / "questions.md").write_text(

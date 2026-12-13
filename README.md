@@ -98,7 +98,7 @@ cd web; npm install; npm run dev                 # UI → http://localhost:5173 
 | CLI flag | Effect |
 |---|---|
 | `--auto-approve` | Skip the plan-approval pause |
-| `--out DIR` | Write `brief.json`, `brief.md` and `questions.md` |
+| `--out DIR` | Write `brief.json` (with the same `sources` map as the web download), `brief.md` and `questions.md` |
 | `--user NAME` | Key used to remember preferences between runs (default `cli-user`) |
 
 </details>
