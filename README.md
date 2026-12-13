@@ -2,17 +2,16 @@
 
 # 🔭 Talent Market Scout
 
-**A human-in-the-loop hiring-market agent built on LangGraph.**
+**A human-in-the-loop LangGraph agent that gives recruiters an evidence-backed hiring-market brief for any role and city.**
 
 Type `"Data Analyst, Bangalore"` and get back an evidence-backed market brief covering open roles, pay, in-demand skills and how hard the role will be to fill.
 Every number in it links to a real posting.
 
-![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C?logo=langchain&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-streaming-009688?logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React-Vite%20%2B%20TS-61DAFB?logo=react&logoColor=black)
-![Postgres](https://img.shields.io/badge/Postgres-checkpointer-4169E1?logo=postgresql&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-15%20passing-brightgreen)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-streaming-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-Vite%20%2B%20TS-61DAFB?logo=react&logoColor=black)](https://vite.dev)
+[![Postgres](https://img.shields.io/badge/Postgres-checkpointer-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
 
 ### [▶ Try the live app](https://talent-market-scout-snowy.vercel.app)
 
@@ -37,11 +36,22 @@ Every number in it links to a real posting.
 
 ## 🚀 Quick start
 
+Requires Python 3.11+ and, for the web UI, Node.js. Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env         # then fill OPENAI_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
+```
+
+macOS / Linux:
+
 ```bash
 python -m venv .venv
-.venv\Scripts\activate              # macOS/Linux: source .venv/bin/activate
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env                # OPENAI_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
+cp .env.example .env                # then fill OPENAI_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_KEY
 ```
 
 **Terminal** (it asks you to answer the pauses as they come up):
@@ -50,18 +60,33 @@ cp .env.example .env                # OPENAI_API_KEY, ADZUNA_APP_ID, ADZUNA_APP_
 python cli.py "Engineer, Texas"
 ```
 
+The finished brief prints as Markdown. Example output from this command and a clear request:
+[`samples/ambiguous_engineer_texas/brief.md`](samples/ambiguous_engineer_texas/brief.md) ·
+[`samples/clear_data_analyst_bangalore/brief.md`](samples/clear_data_analyst_bangalore/brief.md).
+
 **Web app** (React + FastAPI) needs two terminals:
 
 ```bash
 uvicorn api.main:app --port 8000                 # API
-cd web && npm install && npm run dev             # UI → http://localhost:5173  (proxies /api → :8000)
+cd web; npm install; npm run dev                 # UI → http://localhost:5173  (proxies /api → :8000)
 ```
 
-**Tests** need no API keys:
+**Tests** need no API keys (23 tests, fake LLM and fake jobs API):
 
 ```bash
 pytest -q
 ```
+
+**Evals** score the live agent on 30 labelled requests in [`evals/cases.jsonl`](evals/cases.jsonl)
+(15 that should get a clarifying question, 15 that should not). They need the API keys:
+
+```bash
+python -m evals.run               # clarify precision / recall (LLM only)
+python -m evals.run --grounding   # also runs 5 full briefs and checks every number traces to the stats
+```
+
+Last clarify run (14 Dec 2026, `gpt-4.1`): 29/30 correct, precision 0.94, recall 1.00. The one miss: the agent asked about
+"Salesforce Administrator, remote, United States", which is specific enough to search.
 
 > [!TIP]
 > Adzuna keys are free at [developer.adzuna.com](https://developer.adzuna.com).
@@ -76,8 +101,10 @@ pytest -q
 | `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | Jobs data |
 | `GROQ_API_KEY` | *Optional.* Fallback provider when OpenAI fails |
 | `DATABASE_URL` | *Optional.* Postgres/Neon for a persistent checkpointer and store. Without it, in-memory versions are used |
-| `MODEL_SMART` / `MODEL_FAST` | *Optional.* Model overrides |
-| `RUNS_PER_HOUR` | Per-IP rate limit on the API |
+| `MODEL_SMART` / `MODEL_FAST` | *Optional.* Model overrides (`.env.example`: `gpt-4.1` / `gpt-4.1-mini`) |
+| `GROQ_MODEL` | *Optional.* Model used on the Groq fallback |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY` | *Optional.* LangSmith tracing |
+| `RUNS_PER_HOUR` | Per-IP rate limit on the API (`.env.example`: 5) |
 | `FRONTEND_ORIGINS` | CORS allow-list |
 | `SCOUT_SIMULATE` | Failure injection for demos: `429`, `timeout` or `empty` |
 
@@ -85,7 +112,7 @@ pytest -q
 |---|---|
 | `--auto-approve` | Skip the plan-approval pause |
 | `--out DIR` | Write `brief.json`, `brief.md` and `questions.md` |
-| `--user NAME` | Key used to remember preferences between runs |
+| `--user NAME` | Key used to remember preferences between runs (default `cli-user`) |
 
 </details>
 
@@ -176,54 +203,14 @@ All routing happens in conditional edges (`route_clarity`, `route_enough`, `fan_
 
 ## 🧠 Design decisions
 
-### The LLM writes words; code computes numbers
-Counts, recency, top employers, salary median and IQR, disclosure rate and skill counts all come from `scout/stats.py` and `scout/salary.py`. The brief prompt receives those stats and is told to cite only them.
+- **The LLM writes words; code computes numbers.** Stats come from `scout/stats.py` and `scout/salary.py`, and the brief prompt may cite only those.
+- **Confidence is a rule, not a model opinion:** High for n ≥ 30, Medium for 10–29, Low below 10 (`scout/outlook.py`).
+- **The hiring outlook is a 0–5 score** from volume, employer count, recency and seniority, with every input visible.
+- **Salaries are annualised in local currency**, Adzuna's predicted salaries are excluded, and every conversion is audited.
+- **Skills must appear in the posting text**, then are canonicalised and counted once per posting.
+- **LLM failures fall back** through retry → other OpenAI tier → Groq → a deterministic template brief.
 
-### Confidence is set by rules in code, not by the model
-`scout/outlook.py` tags each insight according to how many postings support it:
-
-| Tag | Rule | Reasoning |
-|---|---|---|
-| 🟢 **High** | n ≥ 30 | Large enough that one employer or outlier can't swing the figure |
-| 🟡 **Medium** | 10 ≤ n < 30 | Shows the direction; share it with a caveat |
-| 🔴 **Low** | n < 10 | Anecdotal |
-
-Salary insights drop one level when the spread is wide (IQR/median > 0.6). A salary band needs at least 5 disclosed salaries.
-
-### The hiring outlook is a 0–5 score with visible inputs
-
-| Signal | Points |
-|---|---|
-| Volume ≥ 30 / ≥ 100 | +1 / +2 |
-| ≥ 30 unique employers | +1 |
-| ≥ 40% posted in the last 7 days | +1 |
-| ≥ 40% senior titles | +1 |
-
-**≥ 4** → Hard to fill · **2–3** → Competitive · **0–1** → Favourable. The LLM writes only the one-line reason.
-
-### Salary normalisation
-Each salary's midpoint is annualised. The pay period is inferred from the size of the amount, with thresholds per currency: hourly ×2080, monthly ×12. Adzuna's *predicted* salaries are excluded because they are estimates, not employer data. Every conversion and exclusion is counted in the salary audit. Pay is reported in the local currency with no FX conversion.
-
-### Skills are grounded in the posting text
-A skill is kept only if it actually appears in that posting's text. Skills are then canonicalised with an alias map followed by an LLM clustering pass (`Postgres` → `PostgreSQL`), and counted once per posting.
-
-### Dedupe and broadening
-- **Dedupe** uses three keys in turn: Adzuna id, then `(title, company, location)`, then `(company, opening description text)`. The last key collapses one employer's templated reposts.
-- **Broadening** follows a fixed, logged ladder:
-  1. Drop seniority, widen to 60 days and add the generic head title.
-  2. Widen to the whole country and 90 days.
-
-### Model routing and fallbacks
-`MODEL_SMART` handles clarify, plan and brief, where judgment matters. `MODEL_FAST` handles intake and batch skill extraction, which are high volume. When a call fails, the chain is:
-
-```
-retry with validation error → other OpenAI tier → Groq → deterministic fallback
-```
-
-The last step is a template brief built from the stats.
-
-### Persistence
-The checkpointer (Postgres when `DATABASE_URL` is set, otherwise `MemorySaver`) keeps paused runs resumable. A LangGraph Store remembers each user's currency preference between runs.
+Thresholds, the dedupe keys, the broadening ladder and the reasoning behind each choice are in [WRITEUP.md → Design decisions](WRITEUP.md#design-decisions).
 
 ---
 
@@ -257,6 +244,7 @@ The checkpointer (Postgres when `DATABASE_URL` is set, otherwise `MemorySaver`) 
 │   ├── tools/adzuna.py  @tool wrapper for the jobs API
 │   └── stats.py · salary.py · skills_alias.py · outlook.py · prompts.py · llm.py · persistence.py
 ├── samples/             clear_data_analyst_bangalore/ · ambiguous_engineer_texas/
+├── evals/               labelled requests, clarify and grounding scorers, live runner
 ├── tests/               unit, graph and API tests (fake LLM and fake jobs API)
 └── docs/                architecture diagram
 ```
@@ -270,3 +258,9 @@ The checkpointer (Postgres when `DATABASE_URL` is set, otherwise `MemorySaver`) 
 - **Low salary disclosure** in some markets (about 8% in Bangalore), so salary bands there rest on few postings.
 - **Country inference without the LLM** relies on a small city/country list.
 - **Keyword-based relevance filter** on titles, so postings with unusual title wording can be dropped.
+
+---
+
+## 📄 License
+
+[MIT](LICENSE)
