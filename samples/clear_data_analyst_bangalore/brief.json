@@ -1,0 +1,263 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore, India",
+  "summary": "The Data Analyst job market in Bangalore is active, with 107 postings from 86 unique employers in the latest sample. Salary data is limited, with only 8 postings disclosing pay, but the median offered is INR 1,525,000 annually. The market is competitive, with a significant share of recent postings and a notable proportion of senior roles.",
+  "insights": [
+    {
+      "text": "There are 107 Data Analyst job postings in Bangalore, indicating strong demand for this role.",
+      "basis": "demand",
+      "confidence": "High",
+      "posting_count": 107,
+      "evidence_ids": [
+        "5983734064",
+        "5969568911",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000814523",
+        "6000805333"
+      ]
+    },
+    {
+      "text": "38 out of 107 postings (35.5%) were listed in the past 7 days, showing high recent hiring activity.",
+      "basis": "recency",
+      "confidence": "High",
+      "posting_count": 38,
+      "evidence_ids": [
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5994548741",
+        "6000814523",
+        "6000805333",
+        "5993508417",
+        "6001429083",
+        "5996926719",
+        "5993596793",
+        "5996255177",
+        "5996474932",
+        "6000607373",
+        "6002221089",
+        "5998125029",
+        "5999963941",
+        "5998843087",
+        "5994826359",
+        "5992088765",
+        "6001440839",
+        "6000805352",
+        "5992086272",
+        "5992562306",
+        "5997830362"
+      ]
+    },
+    {
+      "text": "86 unique employers are currently hiring for Data Analyst positions in Bangalore, reflecting a broad employer base.",
+      "basis": "employers",
+      "confidence": "High",
+      "posting_count": 107,
+      "evidence_ids": [
+        "5990725079",
+        "5990725336",
+        "5990725171",
+        "5990725273",
+        "6002218535",
+        "6001461608",
+        "5984919010",
+        "5970557610",
+        "5991347751",
+        "5991329097",
+        "5991347491",
+        "5983734064",
+        "5996767200",
+        "5969568911",
+        "5988869393"
+      ]
+    },
+    {
+      "text": "Amazon leads with 5 postings, followed by Cisco and Natwest Group with 3 each among top employers.",
+      "basis": "employers",
+      "confidence": "High",
+      "posting_count": 107,
+      "evidence_ids": [
+        "5990725079",
+        "5990725336",
+        "5990725171",
+        "5990725273",
+        "6002218535",
+        "6001461608",
+        "5984919010",
+        "5970557610",
+        "5991347751",
+        "5991329097",
+        "5991347491",
+        "5983734064",
+        "5996767200",
+        "5969568911",
+        "5988869393"
+      ]
+    },
+    {
+      "text": "Only 8 out of 107 postings disclosed salary, with a median annual compensation of INR 1,525,000 and a 25th\u201375th percentile range from INR 1,325,000 to INR 1,750,000.",
+      "basis": "compensation",
+      "confidence": "Low",
+      "posting_count": 8,
+      "evidence_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5967974292",
+        "5993596793",
+        "5996474932",
+        "5980745145",
+        "5981042737"
+      ]
+    },
+    {
+      "text": "SQL (8 mentions), ETL (7), and Python (5) are the most frequently requested technical skills for Data Analyst roles in this market.",
+      "basis": "skills",
+      "confidence": "Low",
+      "posting_count": 8,
+      "evidence_ids": [
+        "5980745145",
+        "5983333856",
+        "5983734064",
+        "5993596793",
+        "5995662848",
+        "5996767200",
+        "5998125029",
+        "6000805227"
+      ]
+    },
+    {
+      "text": "31.8% of postings are for senior-level roles, indicating opportunities across experience levels.",
+      "basis": "demand",
+      "confidence": "High",
+      "posting_count": 107,
+      "evidence_ids": [
+        "5983734064",
+        "5969568911",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000814523",
+        "6000805333"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "currency": "INR",
+      "period": "annual",
+      "p25": 1325000.0,
+      "median": 1525000.0,
+      "p75": 1750000.0,
+      "disclosed_count": 8,
+      "note": ""
+    },
+    "top_skills": [
+      "SQL",
+      "ETL",
+      "Python",
+      "Artificial Intelligence",
+      "ELT"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "The market is competitive due to high recent posting activity, a large number of unique employers, and a significant share of senior roles.",
+    "score": 3,
+    "signals": {
+      "postings": 107,
+      "unique_employers": 86,
+      "recent_7d_share": 0.355,
+      "senior_share": 0.318
+    }
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "assumptions": [],
+    "search_plan": {
+      "title_variants": [
+        "data analyst",
+        "business analyst data",
+        "analytics analyst",
+        "data analytics"
+      ],
+      "location": "Bangalore",
+      "country_code": "in",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "seniority": null,
+      "rationale": "These search strings cover the most common titles for data analyst roles in Bangalore, India, maximizing relevant job matches."
+    },
+    "broaden_steps": [],
+    "postings_fetched": 150,
+    "postings_analysed": 107,
+    "salary_audit": {
+      "total": 107,
+      "disclosed": 8,
+      "predicted_excluded": 0,
+      "missing": 99,
+      "converted_hourly": 0,
+      "converted_monthly": 0
+    },
+    "skills_dropped_ungrounded": 2,
+    "api_errors": [],
+    "llm_notes": [
+      "Skill variants merged: AI\u2192Artificial Intelligence, Agentic AI\u2192Artificial Intelligence, BI\u2192Business Intelligence, Data Modelling\u2192Data Modeling, Gen AI\u2192Artificial Intelligence, LLM\u2192Artificial Intelligence"
+    ]
+  }
+}
