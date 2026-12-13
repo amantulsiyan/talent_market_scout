@@ -107,3 +107,11 @@ def test_markdown_links_evidence_postings():
     assert md.count("](https://x/") == 4                  # 3 capped + 1 for the second insight
     assert "and 1 more posting\n" in md                    # "e" has no posting, so not counted
     assert "](" not in to_markdown(brief)                  # no postings, no links
+
+
+def test_cited_sources_only_cited_postings():
+    from scout.nodes.brief import cited_sources
+    brief = {"insights": [{"evidence_ids": ["1", "2"]}, {"evidence_ids": ["2", "missing"]}]}
+    out = cited_sources(brief, [P(1), P(2), P(3)])
+    assert set(out) == {"1", "2"}                                     # uncited "3" left out, unknown id ignored
+    assert set(out["1"]) == {"title", "company", "location", "url"}
