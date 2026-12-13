@@ -12,7 +12,8 @@ def get_persistence():
         from langgraph.store.postgres import PostgresStore
         from psycopg_pool import ConnectionPool
 
-        pool = ConnectionPool(config.DATABASE_URL, max_size=5,
+        # check= tests each connection before use, so ones the server closed while idle are replaced.
+        pool = ConnectionPool(config.DATABASE_URL, max_size=5, check=ConnectionPool.check_connection,
                               kwargs={"autocommit": True, "prepare_threshold": 0})
         saver, store = PostgresSaver(pool), PostgresStore(pool)
         saver.setup()
