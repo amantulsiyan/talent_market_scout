@@ -1,0 +1,256 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "summary": "The Texas market for Software Engineers is active, with 81 postings from 59 unique employers and nearly half of all postings listed in the past week. Salary data is somewhat limited, with only 19 postings disclosing compensation, but the available figures suggest a broad range. The role remains competitive, with a mix of employers and a variety of technical skills in demand.",
+  "insights": [
+    {
+      "text": "There are 81 Software Engineer job postings in Texas from 59 unique employers, indicating a healthy level of demand.",
+      "basis": "demand",
+      "confidence": "High",
+      "posting_count": 81,
+      "evidence_ids": [
+        "5996272986",
+        "5984561747",
+        "5975947797",
+        "5989969751",
+        "5989970167",
+        "5998828794",
+        "5982537547",
+        "5994771972",
+        "5996233668",
+        "5994422570",
+        "5996234281",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "5989969575",
+        "6000488072",
+        "5965013914",
+        "5991432659",
+        "5998727785",
+        "5996789173",
+        "5988225894",
+        "6002259707",
+        "5973258212",
+        "5989975507",
+        "5989973410",
+        "5984639575",
+        "5984536231",
+        "5984593432",
+        "5984657068",
+        "5998545427"
+      ]
+    },
+    {
+      "text": "36 out of 81 postings (44.4%) were listed in the past 7 days, showing strong recent hiring activity.",
+      "basis": "recency",
+      "confidence": "High",
+      "posting_count": 36,
+      "evidence_ids": [
+        "5996272986",
+        "5998828794",
+        "5994771972",
+        "5996233668",
+        "5994422570",
+        "5996234281",
+        "5998542776",
+        "5998828680",
+        "5992672821",
+        "6000488072",
+        "5998727785",
+        "5996789173",
+        "6002259707",
+        "5998545427",
+        "5996370825",
+        "6002497719",
+        "5998727977",
+        "5996244663",
+        "5999837494",
+        "5998052256",
+        "5994240755",
+        "6000939609",
+        "6000487392",
+        "5996243939",
+        "5999919579",
+        "5998416313",
+        "5994979524",
+        "5998245691",
+        "5996890749",
+        "5998244745"
+      ]
+    },
+    {
+      "text": "Year Up United leads with 7 postings, followed by Judge Group, Inc. and Robert Half with 5 each, highlighting a mix of staffing firms and direct employers.",
+      "basis": "employers",
+      "confidence": "High",
+      "posting_count": 81,
+      "evidence_ids": [
+        "5984639575",
+        "5984536231",
+        "5984593432",
+        "5984657068",
+        "5984580696",
+        "5984652377",
+        "5984630433",
+        "5989970167",
+        "5998828794",
+        "5989969575",
+        "6000488072",
+        "5978996928",
+        "5998828680",
+        "5974593087",
+        "5989969604",
+        "6000487392",
+        "5989978221",
+        "5975947797",
+        "5994422570",
+        "6002259707",
+        "5996272986",
+        "5971862021"
+      ]
+    },
+    {
+      "text": "Only 19 out of 81 postings (23.5%) disclosed salary information, so compensation data is somewhat thin.",
+      "basis": "compensation",
+      "confidence": "Low",
+      "posting_count": 19,
+      "evidence_ids": [
+        "5996272986",
+        "5984561747",
+        "5975947797",
+        "5994422570",
+        "6002259707",
+        "5984639575",
+        "5984536231",
+        "5984593432",
+        "5984657068",
+        "5971189319",
+        "5966800299",
+        "5984485639",
+        "5984580696",
+        "5984652377",
+        "5984630433",
+        "5996890749",
+        "5986390239",
+        "5988179987",
+        "6000791423"
+      ]
+    },
+    {
+      "text": "Among disclosed salaries, the median is $96,500, with the middle 50% ranging from $79,416 to $143,750 annually.",
+      "basis": "compensation",
+      "confidence": "Low",
+      "posting_count": 19,
+      "evidence_ids": [
+        "5996272986",
+        "5984561747",
+        "5975947797",
+        "5994422570",
+        "6002259707",
+        "5984639575",
+        "5984536231",
+        "5984593432",
+        "5984657068",
+        "5971189319",
+        "5966800299",
+        "5984485639",
+        "5984580696",
+        "5984652377",
+        "5984630433",
+        "5996890749",
+        "5986390239",
+        "5988179987",
+        "6000791423"
+      ]
+    },
+    {
+      "text": "Top technical skills requested include C++ (6 postings), JavaScript (6), Agile (5), CSS (5), and Java (5), reflecting demand for both front-end and back-end expertise.",
+      "basis": "skills",
+      "confidence": "Low",
+      "posting_count": 6,
+      "evidence_ids": [
+        "5970617214",
+        "5989973410",
+        "5989975507",
+        "5994422570",
+        "5996789173",
+        "5998542776"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "p25": 79416.0,
+      "median": 96500.0,
+      "p75": 143750.0,
+      "disclosed_count": 19,
+      "note": ""
+    },
+    "top_skills": [
+      "C++",
+      "JavaScript",
+      "Agile",
+      "CSS",
+      "Java"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "The market is competitive due to high recent posting activity (44.4% in the last week) and a broad mix of employers.",
+    "score": 3,
+    "signals": {
+      "postings": 81,
+      "unique_employers": 59,
+      "recent_7d_share": 0.444,
+      "senior_share": 0.198
+    }
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "Which type of engineer?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Do you want to search all of Texas or a specific metro area?",
+        "answer": "Whole Texas"
+      }
+    ],
+    "assumptions": [
+      "Searching for Software Engineer roles across the entire state of Texas."
+    ],
+    "search_plan": {
+      "title_variants": [
+        "software engineer",
+        "software developer",
+        "application developer",
+        "programmer"
+      ],
+      "location": "Texas",
+      "country_code": "us",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "seniority": null,
+      "rationale": "These title variants cover the most common ways employers list software engineering roles in Texas, maximizing relevant results."
+    },
+    "broaden_steps": [],
+    "postings_fetched": 150,
+    "postings_analysed": 81,
+    "salary_audit": {
+      "total": 81,
+      "disclosed": 19,
+      "predicted_excluded": 62,
+      "missing": 0,
+      "converted_hourly": 0,
+      "converted_monthly": 0
+    },
+    "skills_dropped_ungrounded": 3,
+    "api_errors": [],
+    "llm_notes": [
+      "Skill variants merged: .Net\u2192.NET, API integrations\u2192API Integration, APIs\u2192API Integration, ASP.Net\u2192ASP.NET, CSS3\u2192CSS, HTML5\u2192HTML, JavaScript (ES6)\u2192JavaScript, Microsoft .NET\u2192.NET, Senior .NET\u2192.NET"
+    ]
+  }
+}
