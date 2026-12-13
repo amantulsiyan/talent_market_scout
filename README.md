@@ -21,7 +21,7 @@ Every number in it links to a real posting.
 
 ![Talent Market Scout web app showing a finished market brief for "Data Analyst, Bangalore": outlook score, postings analysed, median pay, top skills, findings with confidence tags and source links, and the live run log](docs/web-app.png)
 
-<sub>A finished brief for "Data Analyst, Bangalore" in the live app (14 Dec 2026). Each finding's <b>sources</b> link opens the postings behind it.</sub>
+<sub>A finished brief for "Data Analyst, Bangalore" in the live app (14 Dec 2026). Each finding's <b>Show sources</b> link opens the postings behind it.</sub>
 
 ---
 
