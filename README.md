@@ -4,8 +4,8 @@
 
 **A human-in-the-loop LangGraph agent that gives recruiters an evidence-backed hiring-market brief for any role and city.**
 
-Type `"Data Analyst, Bangalore"` and get back an evidence-backed market brief covering open roles, pay, in-demand skills and how hard the role will be to fill.
-Every number in it links to a real posting.
+Type `"Data Analyst, Bangalore"` and get open roles, pay, in-demand skills and how hard the role will be to fill.
+Every number links to a real posting.
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
@@ -15,7 +15,7 @@ Every number in it links to a real posting.
 
 ### [▶ Try the live app](https://talent-market-scout-snowy.vercel.app)
 
-[Quick start](#-quick-start) · [Architecture](#-architecture) · [Design decisions](#-design-decisions) · [Edge cases](#-edge-cases) · [Limitations](#-known-limitations)
+[Quick start](#-quick-start) · [Development](#-development) · [Architecture](#-architecture) · [Design decisions](#-design-decisions) · [Edge cases](#-edge-cases) · [Limitations](#-known-limitations)
 
 </div>
 
@@ -40,7 +40,7 @@ Every number in it links to a real posting.
 
 ## 🚀 Quick start
 
-Requires Python 3.11+ and, for the web UI, Node.js. Windows (PowerShell):
+Requires Python 3.11+ and, for the web UI, Node.js 20.19+ or 22.12+ (Vite 8's minimum). Windows (PowerShell):
 
 ```powershell
 python -m venv .venv
@@ -75,24 +75,6 @@ uvicorn api.main:app --port 8000                 # API
 cd web; npm install; npm run dev                 # UI → http://localhost:5173  (proxies /api → :8000)
 ```
 
-**Tests** need no API keys (23 tests, fake LLM and fake jobs API):
-
-```bash
-pytest -q
-```
-
-**Evals** score the live agent on 30 labelled requests in [`evals/cases.jsonl`](evals/cases.jsonl)
-(15 that should get a clarifying question, 15 that should not). They need the API keys:
-
-```bash
-python -m evals.run               # clarify precision / recall (LLM only)
-python -m evals.run --grounding   # also runs 5 full briefs and checks every number traces to the stats
-```
-
-Last clarify run (14 Dec 2026, `gpt-4.1`): 29/30 correct, precision 0.94, recall 1.00. The one miss: the agent asked about
-"Salesforce Administrator, remote, United States", which is specific enough to search.
-Last grounding run (same day): 5/5 live briefs had every number traceable to the computed stats.
-
 > [!TIP]
 > Adzuna keys are free at [developer.adzuna.com](https://developer.adzuna.com).
 > `app.py` is an older single-file Streamlit UI kept as a fallback (`streamlit run app.py`).
@@ -120,6 +102,28 @@ Last grounding run (same day): 5/5 live briefs had every number traceable to the
 | `--user NAME` | Key used to remember preferences between runs (default `cli-user`) |
 
 </details>
+
+---
+
+## 🛠 Development
+
+**Tests** need no API keys (fake LLM and fake jobs API):
+
+```bash
+pytest -q
+```
+
+**Evals** score the live agent on 30 labelled requests in [`evals/cases.jsonl`](evals/cases.jsonl)
+(15 that should get a clarifying question, 15 that should not). They need the API keys:
+
+```bash
+python -m evals.run               # clarify precision / recall (LLM only)
+python -m evals.run --grounding   # also runs 5 full briefs and checks every number traces to the stats
+```
+
+Last clarify run (14 Dec 2026, `gpt-4.1`): 29/30 correct, precision 0.94, recall 1.00. The one miss: the agent asked about
+"Salesforce Administrator, remote, United States", which is specific enough to search.
+Last grounding run (same day): 5/5 live briefs had every number traceable to the computed stats.
 
 ---
 
@@ -172,6 +176,7 @@ All routing happens in conditional edges (`route_clarity`, `route_enough`, `fan_
 **Frontend** (`web/src/components`):
 
 - `RequestForm`
+- `Alert`: dismissible error and warning banners
 - `ClarifyCard`: the first pause
 - `PlanCard`: the second pause, editable
 - `Trace`: the live node stream
@@ -247,6 +252,7 @@ Thresholds, the dedupe keys, the broadening ladder and the reasoning behind each
 │   ├── schemas.py       Pydantic models
 │   ├── nodes/           intake (+clarify) · search (plan/approve/fetch/dedupe/broaden) · analyse · brief
 │   ├── tools/adzuna.py  @tool wrapper for the jobs API
+│   ├── config.py        env settings and tunable thresholds
 │   └── stats.py · salary.py · skills_alias.py · outlook.py · prompts.py · llm.py · persistence.py
 ├── samples/             clear_data_analyst_bangalore/ · ambiguous_engineer_texas/
 ├── evals/               labelled requests, clarify and grounding scorers, live runner
