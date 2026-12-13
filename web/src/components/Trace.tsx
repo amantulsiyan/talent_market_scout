@@ -21,29 +21,31 @@ interface Props {
   running: boolean
 }
 
+/** A plain run log: numbered lines, newest at the bottom. */
 export function Trace({ steps, running }: Props) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Agent trace</h3>
-      {steps.length === 0 && !running && <p className="mt-3 text-sm text-slate-400">Steps appear here as the graph runs.</p>}
-      <ol className="mt-3 space-y-2">
+    <section className="border-t border-line pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+      <h2 className="label">Run log</h2>
+      {steps.length === 0 && !running && <p className="mt-3 text-sm text-faint">Nothing yet.</p>}
+      <ol className="mt-3 space-y-3 font-mono text-xs" aria-label="Agent progress">
         {steps.map((s, i) => (
-          <li key={i} className="fade-up flex gap-2 text-sm">
-            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${s.node === 'broaden' ? 'bg-amber-500' : 'bg-emerald-500'}`} />
-            <div>
-              <div className="font-medium text-slate-700">
-                {LABELS[s.node] ?? s.node} <code className="ml-1 text-xs font-normal text-slate-400">{s.node}</code>
-              </div>
-              {s.detail && <div className="text-xs text-slate-500">{s.detail}</div>}
+          <li key={i} className="fade-up flex gap-3">
+            <span className="w-5 shrink-0 text-faint tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+            <div className="min-w-0">
+              <span className={s.node === 'broaden' ? 'text-warn' : 'text-ink'}>{LABELS[s.node] ?? s.node}</span>
+              {s.detail && <div className="mt-0.5 break-words text-muted">{s.detail}</div>}
             </div>
           </li>
         ))}
         {running && (
-          <li className="flex items-center gap-2 text-sm text-slate-500">
-            <span className="h-2 w-2 animate-ping rounded-full bg-brand-500" /> working…
+          <li className="flex gap-3 text-muted" aria-current="step">
+            <span className="w-5 shrink-0 tabular-nums">{String(steps.length + 1).padStart(2, '0')}</span>
+            <span>
+              running<span className="animate-pulse motion-reduce:animate-none">_</span>
+            </span>
           </li>
         )}
       </ol>
-    </div>
+    </section>
   )
 }
