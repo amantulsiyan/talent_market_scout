@@ -150,6 +150,8 @@ def to_markdown(b: dict) -> str:
     band = r["salary_band"]
     pay = (f"{band['p25']:,.0f} – {band['p75']:,.0f} {band['currency']}/yr (median {band['median']:,.0f}; "
            f"{band['disclosed_count']} postings)" if band["median"] else band["note"] or "n/a")
+    if band["median"] and band["note"]:
+        pay += f" — **{band['note']}**"
     lines = [f"# Talent Market Brief: {b['role']} — {b['location']}", "", b["summary"], "",
              f"**Hiring outlook: {o['label']}** — {o['reason']}", "", "## Insights", ""]
     for i in b["insights"]:
