@@ -109,6 +109,7 @@ export function BriefView({ brief, markdown, postings }: Props) {
           label={`Median pay, ${band.currency}/yr`}
           value={fmt(band.median, band.currency)}
           sub={band.median ? `${fmt(band.p25, band.currency)} – ${fmt(band.p75, band.currency)} · ${band.disclosed_count} disclosed` : band.note}
+          warning={band.median && band.note ? band.note : undefined}
         />
         <Stat label="Suggested title" value={rec.job_title} serif />
       </dl>
@@ -155,14 +156,18 @@ export function BriefView({ brief, markdown, postings }: Props) {
   )
 }
 
-function Stat({ label, value, sub, serif }: { label: string; value: string; sub?: string; serif?: boolean }) {
+function Stat({ label, value, sub, serif, warning }: { label: string; value: string; sub?: string; serif?: boolean; warning?: string }) {
   return (
     <div className="border-t border-line py-4 first:border-t-0 sm:border-t-0 sm:px-5 sm:first:pl-0">
       <dt className="label">{label}</dt>
-      <dd className={`mt-1 ${serif ? 'font-serif text-xl leading-snug text-balance' : 'truncate font-mono text-2xl tabular-nums'}`} title={value}>
+      <dd
+        className={`mt-1 ${serif ? 'font-serif text-xl leading-snug text-balance' : 'truncate font-mono text-2xl tabular-nums'} ${warning ? 'text-faint line-through decoration-bad/60' : ''}`}
+        title={value}
+      >
         {value}
       </dd>
       {sub && <dd className="mt-1 text-xs text-muted">{sub}</dd>}
+      {warning && <dd className="mt-1 text-xs text-bad">{warning}</dd>}
     </div>
   )
 }
