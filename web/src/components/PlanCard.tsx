@@ -7,6 +7,8 @@ interface Props {
   onApprove: (edits: Partial<SearchPlan> | true) => void
 }
 
+const field = 'mt-1 w-full border-b border-line bg-transparent py-1.5 focus:border-accent focus:outline-none'
+
 export function PlanCard({ plan, busy, onApprove }: Props) {
   const [variants, setVariants] = useState(plan.title_variants.join(', '))
   const [location, setLocation] = useState(plan.location)
@@ -22,34 +24,29 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
   }
 
   return (
-    <div className="fade-up rounded-2xl border border-brand-100 bg-brand-50/50 p-5 shadow-sm">
-      <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-brand-700">
-        Paused · review the search plan
-      </span>
-      {plan.rationale && <p className="mt-2 text-slate-600">{plan.rationale}</p>}
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+    <section className="fade-up border border-line bg-surface p-5 sm:p-6">
+      <p className="label text-accent">Paused — check the search before it runs</p>
+      {plan.rationale && <p className="mt-2 max-w-prose leading-relaxed text-muted">{plan.rationale}</p>}
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <label className="sm:col-span-2">
-          <span className="text-sm font-medium text-ink">Job titles to search (comma-separated)</span>
-          <input
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-brand-500"
-            value={variants}
-            disabled={busy}
-            onChange={(e) => setVariants(e.target.value)}
-          />
+          <span className="label">Job titles, comma-separated</span>
+          <input className={field} value={variants} disabled={busy} onChange={(e) => setVariants(e.target.value)} />
         </label>
         <label>
-          <span className="text-sm font-medium text-ink">Location</span>
+          <span className="label">Location</span>
           <input
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-brand-500"
+            className={field}
             value={location}
-            placeholder="Whole country"
+            placeholder="whole country"
             disabled={busy}
             onChange={(e) => setLocation(e.target.value)}
           />
-          <span className="mt-1 block text-xs text-slate-500">Country: {plan.country_code.toUpperCase() || 'unknown'}</span>
+          <span className="mt-1 block font-mono text-xs text-faint">country {plan.country_code.toUpperCase() || '?'}</span>
         </label>
         <label>
-          <span className="text-sm font-medium text-ink">Posted within the last {days} days</span>
+          <span className="label">
+            Posted in the last <span className="text-ink tabular-nums">{days}</span> days
+          </span>
           <input
             type="range"
             min={7}
@@ -57,7 +54,7 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
             value={days}
             disabled={busy}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="mt-3 w-full accent-brand-600"
+            className="mt-3 w-full accent-accent"
           />
         </label>
       </div>
@@ -65,10 +62,10 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
         type="button"
         disabled={busy}
         onClick={approve}
-        className="mt-5 rounded-xl bg-brand-600 px-5 py-2.5 font-semibold text-white transition hover:bg-brand-700 disabled:opacity-50"
+        className="mt-6 bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent disabled:bg-line disabled:text-faint"
       >
-        Approve & fetch postings
+        Approve and fetch postings
       </button>
-    </div>
+    </section>
   )
 }
