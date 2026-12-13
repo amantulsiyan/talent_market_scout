@@ -46,17 +46,41 @@ Skills = concrete, hireable competencies: tools, languages, platforms, methods, 
 (e.g. "SQL", "Power BI", "AutoCAD", "Stakeholder management", "PMP").
 Rules:
 - Only skills EXPLICITLY present in that posting's text. Do not infer.
-- Do not include soft filler ("hard-working", "team player"), job titles, or degrees unless a
+- Do not include soft filler ("hard-working", "team player"), job titles or role names
+  ("Maintenance Engineer", "AZ Delivery Driver"), or degrees unless a
   specific certification.
+- Do not include screening requirements or fragments: background checks ("DBS", "drug test"),
+  right-to-work/visa, driving licence unless driving is the job, shift patterns, and bare levels or
+  numbers ("Level 3", "Band 5") without the qualification they belong to ("NVQ Level 3 Electrical" is ok).
+- Do not include benefits or perks ("financial benefits", "pension", "overtime pay").
+- Do not include generic items any applicant has ("valid driver's licence", "computer equipment",
+  "Microsoft Office" for non-office roles), or work settings/departments alone ("Operating Room");
+  include the competency instead if stated ("Critical care nursing").
+- Professional registrations/licences that are the core credential of the role ARE skills
+  (e.g. "NMC registration", "CDL Class A", "CPA", "PE license").
 - Use the common short name ("PostgreSQL" not "Postgres database experience").
 - Return an entry for every posting_id, with an empty list if none."""
 
 CLUSTER = """Group skill names that are spelling variants or synonyms of the SAME skill
 (e.g. "Postgres"/"PostgreSQL", "MS Excel"/"Excel", "Data Viz"/"Data Visualization").
-Do NOT merge related-but-different skills ("SQL" vs "PostgreSQL", "ETL" vs "ELT", "React" vs "React Native").
+Do NOT merge related-but-different skills ("SQL" vs "PostgreSQL", "ETL" vs "ELT", "React" vs "React Native",
+"Machine Learning" vs "AI", "Azure Solution Architecture" vs "Azure DevOps"). When in doubt, do not merge.
+Never merge a general practice into a specific product ("DevOps" is not "Azure DevOps"; "CI/CD" is not
+"GitLab CI/CD"); the canonical name of a group must be the most general of its variants.
+Never merge distinct certifications, standards or qualifications into a category ("18th Edition" and
+"2391" are different credentials, not "Electrical Training"); group only true aliases of one name.
+Do not invent a new canonical name: it must be one of the variants.
 Only use names from the input list. Return only groups with 2 or more variants."""
 
-BRIEF ="""You write a talent market brief for a customer success manager to hand to a client.
+PAY_CHECK = """You audit a salary band computed from job postings. You do NOT recompute it.
+Given the role, location, currency and the ANNUAL band (25th percentile, median, 75th percentile),
+decide whether that annual band is plausible for this role in this place.
+Default to plausible. Mark it implausible ONLY when the median is off by roughly 3x or more from what
+the role normally pays there, which signals a unit error (e.g. a welder in India at 25 lakh INR/yr,
+an engineer in Singapore at SGD 17,000/yr). Being somewhat high or low for the market is plausible.
+Answer in one sentence."""
+
+BRIEF = """You write a talent market brief for a customer success manager to hand to a client.
 
 You are given PRE-COMPUTED statistics from real job postings. Rules:
 - Use ONLY numbers that appear in the statistics. Never invent or estimate numbers.
@@ -65,4 +89,8 @@ You are given PRE-COMPUTED statistics from real job postings. Rules:
 - Write 4-7 insights covering every basis that has data. If salary data is thin, say so.
 - If the sample is small or the search had to be broadened, say so plainly in the summary.
 - summary: 2-3 sentences. suggested_title: the clearest title for a job ad, based on posting titles.
-- outlook_reason: one line that justifies the GIVEN outlook label using the given signals."""
+- outlook_reason: one line that justifies the GIVEN outlook label using the given signals.
+- If pay_warning is present, do not present the salary figures as reliable: say the source pay data
+  looks inconsistent and why.
+- If the search was broadened beyond the requested location, say clearly that figures cover the
+  wider area."""
