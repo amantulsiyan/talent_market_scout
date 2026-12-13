@@ -3,7 +3,7 @@ from scout.nodes.search import route_enough
 from scout.outlook import confidence, hiring_outlook
 from scout.salary import annualise, salary_stats
 from scout.skills_alias import canonical, grounded, merge
-from scout.stats import compute_stats, dedupe
+from scout.stats import company_key, compute_stats, dedupe, employer_groups
 
 
 def P(i, title="Data Analyst", company="Acme", lo=None, hi=None, pred=False, loc="Bangalore"):
@@ -72,3 +72,19 @@ def test_outlook_label():
     s = compute_stats([P(i, company=f"C{i}") for i in range(120)], "INR")
     label, score, _ = hiring_outlook(s)
     assert label in ("Competitive", "Hard to fill") and score >= 2
+
+
+def test_employer_names_merge():
+    assert company_key("Ryder System, Inc.") == "ryder system"
+    g = employer_groups(["Ryder System", "Ryder System", "Ryder", "RYDER SYSTEM INC", "Penske Truck Rental",
+                         "Penske Truck Leasing", "AB", "AB InBev", "Unknown"])
+    assert {g["Ryder"], g["RYDER SYSTEM INC"], g["Ryder System"]} == {"Ryder System"}
+    assert g["Penske Truck Rental"] != g["Penske Truck Leasing"]  # different businesses stay apart
+    assert g["AB"] != g["AB InBev"]  # short names never act as a prefix
+
+
+def test_top_employers_use_merged_names():
+    ps = [P(i, title=f"Analyst {i}", company=c) for i, c in enumerate(["Ryder"] * 3 + ["Ryder System"] * 2 + ["Acme"])]
+    s = compute_stats(ps, "INR")
+    assert s["unique_employers"] == 2
+    assert s["top_employers"][0]["company"] == "Ryder" and s["top_employers"][0]["postings"] == 5
