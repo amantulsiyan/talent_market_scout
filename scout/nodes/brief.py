@@ -4,10 +4,10 @@ import json
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.store.base import BaseStore
 
-from scout import prompts
+from scout import config, prompts
 from scout.llm import LLMUnavailable, structured
 from scout.outlook import confidence, hiring_outlook
-from scout.schemas import (BriefDraft, HiringOutlook, Insight, InsightDraft, MarketBrief,
+from scout.schemas import (BriefDraft, HiringOutlook, Insight, InsightDraft, MarketBrief, PayCheck,
                            Recommendations, RunNotes, SalaryBand)
 
 
@@ -52,7 +52,33 @@ def write_brief(state) -> dict:
     notes: list[str] = []
     n = stats["postings"]
 
-    if n == 0:
+    plan = state.get("search_plan", {})
+    unsupported = plan.get("country_code") not in config.ADZUNA_COUNTRIES
+    broadened_away = bool(state.get("broaden_log")) and not plan.get("location") and req.get("location")
+    display_location = f"{req['location']} (searched nationwide)" if broadened_away and n else req["location"]
+
+    # Pay audit: the model judges plausibility of the code-computed band; it never edits the numbers.
+    pay_warning = ""
+    if sal["median"]:
+        try:
+            check = structured(PayCheck, [SystemMessage(prompts.PAY_CHECK), HumanMessage(json.dumps({
+                "role": req["role"], "location": display_location, "currency": sal["currency"],
+                "annual_p25": sal["p25"], "annual_median": sal["median"], "annual_p75": sal["p75"]}))],
+                "smart", notes)
+            if not check.plausible:
+                pay_warning = check.reason
+                notes.append(f"Pay audit flagged the band as implausible: {check.reason}")
+        except LLMUnavailable as e:
+            notes.append(f"pay audit skipped ({e})")
+
+    if n == 0 and unsupported:
+        draft = BriefDraft(
+            summary=f"The jobs source (Adzuna) does not cover {req['location']}, so no market figures can "
+                    "be given. Supported countries include the US, UK, India, Canada, Australia, Singapore "
+                    "and most of Western Europe.",
+            insights=[], suggested_title=req["role"],
+            outlook_reason="Not assessed: no data source for this country (label is a placeholder).")
+    elif n == 0:
         draft = BriefDraft(
             summary=f"No relevant postings were found for {req['role']} in {req['location']} even after "
                     "broadening the search, so no market figures can be given.",
@@ -66,7 +92,10 @@ def write_brief(state) -> dict:
             "top_skills": {s: v["count"] for s, v in list(skills.items())[:15]},
             "broadening": state.get("broaden_log", []),
             "outlook_label": label, "outlook_signals": signals,
+            "requested_location": req["location"], "searched_location": plan.get("location") or "whole country",
         }
+        if pay_warning:
+            payload["pay_warning"] = pay_warning
         payload["stats"]["salary"] = {k: v for k, v in sal.items() if k != "evidence_ids"}
         payload["stats"]["top_employers"] = [{"company": e["company"], "postings": e["postings"]}
                                              for e in stats["top_employers"]]
@@ -80,14 +109,20 @@ def write_brief(state) -> dict:
     insights = []
     for d in draft.insights:
         count, ids, mixed = _evidence(d.basis, stats, skills)
-        insights.append(Insight(text=d.text, basis=d.basis, confidence=confidence(count, mixed),
+        conf = "Low" if (d.basis == "compensation" and pay_warning) else confidence(count, mixed)
+        insights.append(Insight(text=d.text, basis=d.basis, confidence=conf,
                                 posting_count=count, evidence_ids=ids))
 
-    band_note = "" if sal["median"] else (
-        f"Only {sal['n']} postings disclosed pay (need 5); no reliable band.")
+    if pay_warning:
+        band_note = f"Unreliable: source pay data looks inconsistent ({pay_warning})"
+    elif not sal["median"]:
+        band_note = f"Only {sal['n']} postings disclosed pay (need 5); no reliable band."
+    else:
+        band_note = ""
+    api_errors = list(dict.fromkeys(state.get("api_errors", [])))  # dedupe, keep order
     batch = state.get("batch_results", [])
     brief = MarketBrief(
-        role=req["role"], location=req["location"], summary=draft.summary, insights=insights,
+        role=req["role"], location=display_location, summary=draft.summary, insights=insights,
         recommendations=Recommendations(
             job_title=draft.suggested_title,
             salary_band=SalaryBand(currency=sal["currency"], p25=sal["p25"], median=sal["median"],
@@ -103,7 +138,7 @@ def write_brief(state) -> dict:
             postings_analysed=n,
             salary_audit=sal["audit"],
             skills_dropped_ungrounded=sum(b.get("dropped", 0) for b in batch),
-            api_errors=state.get("api_errors", []),
+            api_errors=api_errors,
             llm_notes=state.get("llm_notes", []) + notes,
         ),
     )
