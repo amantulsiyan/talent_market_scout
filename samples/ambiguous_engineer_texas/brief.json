@@ -1,10 +1,10 @@
 {
   "role": "Software Engineer",
   "location": "Texas",
-  "summary": "The Texas market for Software Engineers is active, with 74 postings from 54 unique employers and nearly half of all postings listed in the past week. Salary data is available for about a quarter of postings, but the sample is somewhat limited. Demand spans a range of employers and skillsets, with a notable share of senior roles.",
+  "summary": "The Texas market for Software Engineers is active, with 74 job postings from 51 unique employers and nearly half of postings added in the past week. Salary data is available for a minority of postings and should be interpreted with caution due to the low disclosure rate. Demand appears steady, with a mix of senior and non-senior roles and a variety of technical skills in demand.",
   "insights": [
     {
-      "text": "There are 74 Software Engineer job postings in Texas from 54 unique employers, indicating a broad demand across the state.",
+      "text": "There are 74 Software Engineer job postings in Texas, indicating a healthy level of demand.",
       "basis": "demand",
       "confidence": "High",
       "posting_count": 74,
@@ -42,10 +42,10 @@
       ]
     },
     {
-      "text": "35 out of 74 postings (47.3%) were listed in the past 7 days, showing strong recent hiring activity.",
+      "text": "34 out of 74 postings (46%) were listed in the past 7 days, showing recent and ongoing hiring activity.",
       "basis": "recency",
       "confidence": "High",
-      "posting_count": 35,
+      "posting_count": 34,
       "evidence_ids": [
         "5996272986",
         "5998828794",
@@ -75,12 +75,12 @@
         "5994979524",
         "5998245691",
         "5998244745",
-        "5996890749",
-        "5993393742"
+        "5993393742",
+        "5999908498"
       ]
     },
     {
-      "text": "Year Up United leads with 7 postings, followed by Judge Group, Inc. with 5 and Robert Half with 4, highlighting a mix of staffing firms and direct employers.",
+      "text": "51 unique employers are currently hiring for Software Engineers in Texas, with Year Up United leading at 7 postings.",
       "basis": "employers",
       "confidence": "High",
       "posting_count": 74,
@@ -109,10 +109,10 @@
       ]
     },
     {
-      "text": "Only 18 out of 74 postings (24.3%) disclosed salary information, with a median of $94,625 and an interquartile range from $79,124 to $145,625.",
+      "text": "Only 17 out of 74 postings (23%) disclosed salary information, so compensation figures may not represent the full market.",
       "basis": "compensation",
       "confidence": "Low",
-      "posting_count": 18,
+      "posting_count": 17,
       "evidence_ids": [
         "5996272986",
         "5984561747",
@@ -128,28 +128,51 @@
         "5984580696",
         "5984652377",
         "5984630433",
-        "5996890749",
         "5986390239",
         "5988179987",
         "6000791423"
       ]
     },
     {
-      "text": "The most frequently requested technical skills are C# (6 mentions), JavaScript (6), C++ (5), CSS (5), and Java (5), reflecting demand for both front-end and back-end expertise.",
-      "basis": "skills",
+      "text": "Among disclosed salaries, the median is $92,750, with the middle 50% ranging from $78,832 to $147,500.",
+      "basis": "compensation",
       "confidence": "Low",
-      "posting_count": 6,
+      "posting_count": 17,
       "evidence_ids": [
-        "5973436109",
-        "5977493084",
-        "5989785495",
-        "5998244745",
-        "5999908498",
-        "6002259707"
+        "5996272986",
+        "5984561747",
+        "5975947797",
+        "5994422570",
+        "6002259707",
+        "5984639575",
+        "5984536231",
+        "5984593432",
+        "5984657068",
+        "5971189319",
+        "5966800299",
+        "5984580696",
+        "5984652377",
+        "5984630433",
+        "5986390239",
+        "5988179987",
+        "6000791423"
       ]
     },
     {
-      "text": "Senior-level roles make up 21.6% of postings, indicating opportunities for experienced candidates as well as entry- and mid-level applicants.",
+      "text": "Top technical skills requested include C++ (5 postings), JavaScript (5), C# (4), CSS (4), and Java (4).",
+      "basis": "skills",
+      "confidence": "Low",
+      "posting_count": 5,
+      "evidence_ids": [
+        "5970617214",
+        "5989975507",
+        "5994422570",
+        "5996789173",
+        "5998542776"
+      ]
+    },
+    {
+      "text": "About 22% of postings are for senior roles, suggesting opportunities at multiple experience levels.",
       "basis": "demand",
       "confidence": "High",
       "posting_count": 74,
@@ -192,28 +215,28 @@
     "salary_band": {
       "currency": "USD",
       "period": "annual",
-      "p25": 79124.0,
-      "median": 94625.0,
-      "p75": 145625.0,
-      "disclosed_count": 18,
+      "p25": 78832.0,
+      "median": 92750.0,
+      "p75": 147500.0,
+      "disclosed_count": 17,
       "note": ""
     },
     "top_skills": [
-      "C#",
-      "JavaScript",
       "C++",
+      "JavaScript",
+      "C#",
       "CSS",
       "Java"
     ]
   },
   "hiring_outlook": {
     "label": "Competitive",
-    "reason": "The market is competitive due to high recent posting activity and a large number of unique employers.",
+    "reason": "A high number of postings, many recent listings, and a broad employer base indicate a competitive hiring environment.",
     "score": 3,
     "signals": {
       "postings": 74,
-      "unique_employers": 54,
-      "recent_7d_share": 0.473,
+      "unique_employers": 51,
+      "recent_7d_share": 0.459,
       "senior_share": 0.216
     }
   },
@@ -250,16 +273,16 @@
     "postings_analysed": 74,
     "salary_audit": {
       "total": 74,
-      "disclosed": 18,
-      "predicted_excluded": 56,
+      "disclosed": 17,
+      "predicted_excluded": 57,
       "missing": 0,
       "converted_hourly": 0,
       "converted_monthly": 0
     },
-    "skills_dropped_ungrounded": 11,
+    "skills_dropped_ungrounded": 9,
     "api_errors": [],
     "llm_notes": [
-      "Skill variants merged: .NET\u2192C#, .Net\u2192C#, AngularJS\u2192Angular, CSS3\u2192CSS, JavaScript (ES6)\u2192JavaScript"
+      "Skill variants merged: .NET Core MVC\u2192MVC, .Net\u2192Microsoft .NET technologies, AngularJS\u2192Angular, CSS3\u2192CSS, JavaScript (ES6)\u2192JavaScript"
     ]
   }
 }
