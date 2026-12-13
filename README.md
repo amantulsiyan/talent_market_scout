@@ -13,7 +13,7 @@ Every number links to a real posting.
 [![React](https://img.shields.io/badge/React-Vite%20%2B%20TS-61DAFB?logo=react&logoColor=black)](https://vite.dev)
 [![Postgres](https://img.shields.io/badge/Postgres-checkpointer-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
 
-### [▶ Try the live app](https://talent-market-scout-snowy.vercel.app)
+### [▶ Try the live app](https://talent-market-scout-snowy.vercel.app) · [🎥 Watch the demo](DEMO_VIDEO_URL)
 
 [Quick start](#-quick-start) · [Development](#-development) · [Architecture](#-architecture) · [Design decisions](#-design-decisions) · [Edge cases](#-edge-cases) · [Limitations](#-known-limitations)
 
