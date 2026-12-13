@@ -1,4 +1,4 @@
-"""Central config and tunable thresholds (each one is justified in the README)."""
+"""Central config and tunable thresholds (each one is justified in WRITEUP.md)."""
 import os
 
 from dotenv import load_dotenv
