@@ -28,6 +28,7 @@ from pydantic import BaseModel, Field
 
 from scout import config
 from scout.graph import build_graph
+from scout.llm import chat
 from scout.nodes.brief import cited_sources
 
 RUNS_PER_HOUR = int(os.getenv("RUNS_PER_HOUR", "5"))
@@ -56,11 +57,24 @@ def graph():
 graph.cache_clear = _build.cache_clear  # tests reset the cached graph between cases
 
 
+def _warm_openai():
+    # One 1-token call per tier opens the TLS connection that langchain-openai's shared
+    # HTTP client then reuses; without it the first run's first two calls took 5-12 s.
+    if not config.OPENAI_API_KEY:
+        return
+    for tier in ("fast", "smart"):
+        try:
+            chat(tier, max_tokens=1).invoke("ok")
+        except Exception:  # warm-up only; a real run reports real errors
+            pass
+
+
 @asynccontextmanager
 async def lifespan(_app):
     # Warm in the background so the server accepts requests at once,
     # and the first run doesn't pay the setup cost.
     threading.Thread(target=graph, daemon=True).start()
+    threading.Thread(target=_warm_openai, daemon=True).start()
     yield
 
 
