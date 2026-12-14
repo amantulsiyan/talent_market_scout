@@ -1,4 +1,4 @@
-# Render blueprint for the FastAPI backend. Secrets are entered in the Render dashboard (sync: false).
+﻿# Render blueprint for the FastAPI backend. Secrets are entered in the Render dashboard (sync: false).
 services:
   - type: web
     name: talent-scout-api
@@ -22,5 +22,9 @@ services:
         sync: false
       - key: FRONTEND_ORIGINS
         sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
       - key: RUNS_PER_HOUR
-        value: "5"
+        value: "30"
