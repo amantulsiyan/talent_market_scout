@@ -5,14 +5,18 @@
 
 A human-in-the-loop LangGraph agent that turns a role and a city into an evidence-backed hiring-market brief.
 
+**[Live app](https://talent-market-scout-snowy.vercel.app)** ·
+**[Telegram bot](https://t.me/talent_master_scout_bot)** ·
+**[Demo video](https://drive.google.com/file/d/1Et1G9ph5MoWtEkJkaggNQJ-Qyn74VfWX/view?usp=sharing)**
+
 Type `Data Analyst, Bangalore` and get back how many roles are open, what they pay, which skills to lead the job ad
 with, and how hard the role will be to fill. Every number is computed in code from real job postings, and every
 finding links to the postings behind it.
 
 ![The web app showing a finished brief for "Software Engineer, Austin, Texas": hiring difficulty, postings analysed, median pay, top skills, findings with confidence tags and source links, live run progress and recent briefs](docs/web-app.png)
 
-**Live app:** <https://talent-market-scout-snowy.vercel.app> (no sign-in). The API runs on a free tier; if it has been
-idle, the first request can take up to 30 seconds while it wakes.
+The live app needs no sign-in. The API runs on a free tier; if it has been idle, the first request can take up to
+30 seconds while it wakes.
 
 ## Contents
 
