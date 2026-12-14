@@ -1,4 +1,4 @@
-"""Central config and tunable thresholds (each one is justified in WRITEUP.md)."""
+﻿"""Central config and tunable thresholds (each one is justified in WRITEUP.md)."""
 import os
 
 from dotenv import load_dotenv
@@ -9,6 +9,8 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 ADZUNA_APP_ID = os.getenv("ADZUNA_APP_ID", "")
 ADZUNA_APP_KEY = os.getenv("ADZUNA_APP_KEY", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_WEBHOOK_SECRET = os.getenv("TELEGRAM_WEBHOOK_SECRET", "").strip()
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
 MODEL_SMART = os.getenv("MODEL_SMART", "gpt-4.1")

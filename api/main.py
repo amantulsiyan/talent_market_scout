@@ -101,7 +101,12 @@ _hits: dict[str, deque] = defaultdict(deque)
 
 def _rate_limit(req: Request):
     ip = req.headers.get("x-forwarded-for", req.client.host if req.client else "?").split(",")[0].strip()
-    q, now = _hits[ip], time.time()
+    check_limit(ip)
+
+
+def check_limit(key: str):
+    """RUNS_PER_HOUR per key: the client IP for the web, the chat id for Telegram."""
+    q, now = _hits[key], time.time()
     while q and now - q[0] > 3600:
         q.popleft()
     if len(q) >= RUNS_PER_HOUR:
@@ -199,3 +204,8 @@ def get_run(thread_id: str):
     if not graph().get_state(cfg).values:
         raise HTTPException(404, "Unknown run")
     return _final(cfg)
+
+
+from api import telegram  # noqa: E402  (registers /api/telegram; imports main lazily)
+
+app.include_router(telegram.router)
