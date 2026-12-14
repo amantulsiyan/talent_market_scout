@@ -5,6 +5,7 @@ POST /api/runs/{thread}/resume answer a pause; streams NDJSON events
 GET  /api/runs/{thread}        current state (pending pause or finished brief)
 GET  /api/graph                Mermaid source of the graph
 GET  /api/health
+POST /api/warm                 wake the database and OpenAI connection (called on page load)
 
 Event lines: {"type": "node" | "interrupt" | "done" | "error", ...}
 The checkpointer (Postgres when DATABASE_URL is set) holds run state, so a
@@ -175,6 +176,30 @@ def health():
     missing = [k for k in ("OPENAI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY") if not getattr(config, k)]
     graph()  # waits for the warm-up, so "API ready" means a run can start at full speed
     return {"ok": not missing, "missing": missing, "persistence": "postgres" if config.DATABASE_URL else "memory"}
+
+
+_last_warm = 0.0
+
+
+def _warm_db():
+    # Neon suspends after 5 idle minutes; a first query then takes ~5 s and the pool's
+    # idle connections are stale. One cheap read wakes it and refreshes a connection.
+    try:
+        graph().store.get(("warm",), "ping")
+    except Exception:
+        pass
+
+
+@app.post("/api/warm")
+def warm():
+    """The web app calls this on page load, so the database and OpenAI wake while the
+    user types. Kept apart from /api/health so an uptime pinger doesn't hold Neon awake."""
+    global _last_warm
+    if time.time() - _last_warm > 60:
+        _last_warm = time.time()
+        threading.Thread(target=_warm_db, daemon=True).start()
+        threading.Thread(target=_warm_openai, daemon=True).start()
+    return {"ok": True}
 
 
 @app.get("/api/graph")
