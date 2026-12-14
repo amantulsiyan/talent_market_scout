@@ -42,7 +42,20 @@ export const startRun = (request: string, autoApprove: boolean, onEvent: (e: Age
 export const resumeRun = (threadId: string, value: unknown, onEvent: (e: AgentEvent) => void, signal?: AbortSignal) =>
   stream(`/api/runs/${threadId}/resume`, { value }, onEvent, signal)
 
-export async function health(): Promise<{ ok: boolean; missing: string[]; persistence: string }> {
-  const r = await fetch(`${BASE}/api/health`)
-  return r.json()
+type Health = { ok: boolean; missing: string[]; persistence: string }
+
+/** Poll /api/health until it answers. The free-tier API sleeps when idle and takes ~30 s to wake,
+ *  during which requests fail or hang, so keep trying for up to `maxMs`. */
+export async function health(maxMs = 120_000): Promise<Health> {
+  const until = Date.now() + maxMs
+  for (;;) {
+    try {
+      const r = await fetch(`${BASE}/api/health`, { signal: AbortSignal.timeout(20_000) })
+      if (r.ok) return r.json()
+    } catch {
+      /* still waking: retry */
+    }
+    if (Date.now() > until) throw new Error('health check timed out')
+    await new Promise((res) => setTimeout(res, 3000))
+  }
 }

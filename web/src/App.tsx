@@ -35,15 +35,22 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [waking, setWaking] = useState(false)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const abort = useRef<AbortController | null>(null)
 
   useEffect(() => {
+    // The free-tier API sleeps when idle; if it hasn't answered in 3 s, say it's waking up.
+    const slow = setTimeout(() => setWaking(true), 3000)
     health()
       .then((h) => {
         if (!h.ok) setError(`The server is missing configuration: ${h.missing.join(', ')}. Briefs will fail until it is set.`)
       })
       .catch(() => setError('Cannot reach the server. Check that the API is running, then reload the page.'))
+      .finally(() => {
+        clearTimeout(slow)
+        setWaking(false)
+      })
   }, [])
 
   const result = history.find((h) => h.id === viewing) ?? null
@@ -140,6 +147,11 @@ export default function App() {
             {error && (
               <Notice title="Something went wrong" onDismiss={() => setError(null)}>
                 {error}
+              </Notice>
+            )}
+            {waking && (
+              <Notice tone="info" title="Waking the server">
+                It sleeps when idle on the free tier and takes about 30 seconds to start. You can type your request meanwhile.
               </Notice>
             )}
             {notice && <Notice tone="info" title={notice} onDismiss={() => setNotice(null)} />}
