@@ -20,7 +20,7 @@ Every number links to a real posting.
 
 </div>
 
-![Talent Market Scout web app showing a finished market brief for "Software Engineer, Austin, Texas": hiring difficulty, postings analysed, median pay, top skills, findings with confidence tags and source links, and the run progress](docs/web-app.png)
+![Talent Market Scout web app showing a finished market brief for "Software Engineer, Austin, Texas": hiring difficulty, postings analysed, median pay, top skills, findings with confidence tags and source links, the run progress and recent briefs](docs/web-app.png)
 
 <sub>A finished brief for "Software Engineer, Austin, Texas" in the web app (14 Dec 2026). Each finding's <b>Show sources</b> link opens the postings behind it.</sub>
 
