@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { health, resumeRun, startRun } from './api'
+import { health, resumeRun, startRun, warm } from './api'
 import { BriefView } from './components/BriefView'
 import { ClarifyCard } from './components/ClarifyCard'
 import { PlanCard } from './components/PlanCard'
@@ -44,6 +44,7 @@ export default function App() {
     const slow = setTimeout(() => setWaking(true), 3000)
     health()
       .then((h) => {
+        warm()
         if (!h.ok) setError(`The server is missing configuration: ${h.missing.join(', ')}. Briefs will fail until it is set.`)
       })
       .catch(() => setError('Cannot reach the server. Check that the API is running, then reload the page.'))

@@ -44,6 +44,9 @@ export const resumeRun = (threadId: string, value: unknown, onEvent: (e: AgentEv
 
 type Health = { ok: boolean; missing: string[]; persistence: string }
 
+/** Ask the API to wake its database and OpenAI connection while the user types. Best effort. */
+export const warm = () => fetch(`${BASE}/api/warm`, { method: 'POST' }).catch(() => {})
+
 /** Poll /api/health until it answers. The free-tier API sleeps when idle and takes ~30 s to wake,
  *  during which requests fail or hang, so keep trying for up to `maxMs`. */
 export async function health(maxMs = 120_000): Promise<Health> {
