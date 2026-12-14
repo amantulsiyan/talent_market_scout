@@ -1,3 +1,4 @@
+﻿import time
 """API tests: NDJSON streaming, pause, resume and rate limit (fake LLM/API)."""
 import json
 
@@ -52,3 +53,13 @@ def test_rate_limit(client, monkeypatch):
     with client.stream("POST", "/api/runs", json={"request": "Data Analyst, Austin", "auto_approve": True}) as r:
         events(r)
     assert client.post("/api/runs", json={"request": "Data Analyst, Austin"}).status_code == 429
+
+
+def test_warm_answers_at_once_and_throttles(client, monkeypatch):
+    calls = []
+    monkeypatch.setattr(api_main, "_warm_openai", lambda: calls.append("openai"))
+    monkeypatch.setattr(api_main, "_last_warm", 0.0)
+    assert client.post("/api/warm").json() == {"ok": True}
+    assert client.post("/api/warm").json() == {"ok": True}  # within 60 s: no second warm-up
+    time.sleep(0.2)
+    assert calls == ["openai"]
