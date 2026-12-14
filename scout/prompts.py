@@ -10,7 +10,7 @@ A request is CLEAR when:
 - the location is a searchable place in a known country.
 
 It is AMBIGUOUS when the role spans different occupations ("Engineer": software/civil/mechanical;
-"Consultant"; "Associate"), or the location is unclear ("Springfield": which country/state?;
+"Nurse": registered nurse/nurse practitioner/nursing assistant; "Consultant"; "Associate"), or the location is unclear ("Springfield": which country/state?;
 a missing country).
 
 A large region (a US state such as "Texas", a whole country, a province) is AMBIGUOUS on first
@@ -19,6 +19,11 @@ largest metros plus "Whole <region>" as options. If the user already answered, a
 
 Rules:
 - Ask 1-3 short questions ONLY about things that would change the search. Give 2-5 clickable options each.
+- Ask about EVERY ambiguity in this one round: if both the role and the location are unclear, ask
+  both now. Never call the role clear and then ask about it in a later round.
+- Options must be concrete answers. Never offer "Other", "Something else" or "Not sure": the user
+  can always type their own answer.
+- reasoning: one plain sentence for a recruiter explaining what is missing.
 - Do not ask about seniority, salary or remote unless the request is unusable without it.
 - If previous answers are vague ("not sure", "any"), do not ask again: pick the most common
   interpretation and record it in assumptions.
@@ -26,13 +31,14 @@ Rules:
 - Whole-state/region answers are valid locations (e.g. refined_location = "Texas")."""
 
 PLAN = """Draft a job-search plan for the Adzuna API.
-- title_variants: 2-4 search strings real postings use for this role, most specific first
-  (e.g. "data analyst", "business analyst data", "analytics analyst"). Short, no seniority words
-  unless the user asked for a seniority.
+- title_variants: 2-4 job titles exactly as employers write them in postings, most specific first
+  (e.g. "data analyst", "analytics analyst", "business intelligence analyst"). Each must read as a
+  real job title, not a keyword string. No seniority words unless the user asked for a seniority.
 - location: city or region for Adzuna's 'where' parameter; '' only if the user wants the whole country.
 - country_code: lowercase ISO alpha-2.
 - max_days_old: 30 by default. target_postings: 150 by default.
-- rationale: one sentence."""
+- rationale: one plain sentence for a recruiter on why these titles and this area. No jargon
+  (do not say "search strings", "queries" or "maximise")."""
 
 FETCH = """You gather job postings with the search_jobs tool to meet a search plan.
 - Search each title variant at least once in the plan's location and country.

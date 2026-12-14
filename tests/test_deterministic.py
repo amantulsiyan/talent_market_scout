@@ -115,3 +115,43 @@ def test_cited_sources_only_cited_postings():
     out = cited_sources(brief, [P(1), P(2), P(3)])
     assert set(out) == {"1", "2"}                                     # uncited "3" left out, unknown id ignored
     assert set(out["1"]) == {"title", "company", "location", "url"}
+
+
+def test_related_blocks_unrelated_skill_merges():
+    from scout.skills_alias import related
+    assert related("Data Bricks", "Databricks")
+    assert related("PySpark", "Spark")
+    assert related("GCP", "Google Cloud Platform")
+    assert related("Gen AI", "AI")
+    assert not related("Reporting", "Tableau")
+    assert not related("Cloud Data Quality (CDQ)", "Azure")
+    assert not related("Big Data Technologies", "Google BigQuery")
+
+
+def test_role_names_are_not_skills():
+    from scout.skills_alias import is_role_name
+    assert is_role_name("Advanced Nurse Practitioner")
+    assert is_role_name("Data Engineer")
+    assert not is_role_name("Stakeholder management")
+    assert not is_role_name("SQL")
+
+
+def test_plan_edit_is_described():
+    from scout.nodes.search import describe_edit
+    old = {"title_variants": ["data analyst"], "location": "Bangalore", "max_days_old": 30}
+    assert describe_edit(old, {**old, "max_days_old": 11}) == "last 11 days instead of 30"
+    assert describe_edit(old, dict(old)) == "no changes"
+
+
+def test_related_needs_all_words_of_the_shorter_name():
+    from scout.skills_alias import related
+    assert not related("IV sedation", "IV Therapy")
+    assert related("Excel", "Advanced Excel")
+
+
+def test_role_acronyms_are_not_skills():
+    from scout.skills_alias import is_role_acronym
+    text = "Advanced Nurse Practitioner needed. ANP experience with IV therapy."
+    assert is_role_acronym("ANP", text)
+    assert not is_role_acronym("SQL", text)
+    assert not is_role_acronym("IV", text)

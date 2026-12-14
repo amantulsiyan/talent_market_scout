@@ -106,7 +106,7 @@ def compute_stats(postings: list[dict], currency: str) -> dict:
         "recency": buckets,
         "recent_7d_share": round(buckets["0-7d"] / n, 3) if n else 0.0,
         "recent_ids": [pid for a, pid in ages if a is not None and a <= 7],
-        "top_employers": [{"company": c, "postings": len(ids), "evidence_ids": ids[:20]} for c, ids in top],
+        "top_employers": [{"company": c, "postings": len(ids), "evidence_ids": ids} for c, ids in top],
         "senior_share": round(len(senior_ids) / n, 3) if n else 0.0,
         "senior_ids": senior_ids,
         "contract_mix": dict(contract),

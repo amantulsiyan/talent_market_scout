@@ -9,7 +9,7 @@ from scout.schemas import ClarityCheck, HiringRequest
 
 
 def _prefs(store: BaseStore | None, user_id: str) -> dict:
-    if store is None or not user_id:
+    if store is None or not user_id or user_id == "guest":  # shared anonymous id: no memory
         return {}
     item = store.get(("prefs", user_id), "defaults")
     return item.value if item else {}

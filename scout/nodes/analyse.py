@@ -5,7 +5,7 @@ from langgraph.types import Send
 from scout import config, prompts
 from scout.llm import LLMUnavailable, structured
 from scout.schemas import BatchSkills, SkillClusters
-from scout.skills_alias import grounded, looks_like_title, merge
+from scout.skills_alias import grounded, is_role_acronym, is_role_name, looks_like_title, merge, related
 from scout.stats import compute_stats
 
 
@@ -51,7 +51,8 @@ def analyse_batch(state) -> dict:
         if p is None:
             continue  # hallucinated id
         text_p = f"{p['title']} {p['description']}"
-        keep = [s for s in item.skills if grounded(s, text_p) and not looks_like_title(s, p["title"])]
+        keep = [s for s in item.skills if grounded(s, text_p) and not looks_like_title(s, p["title"])
+                and not is_role_name(s) and not is_role_acronym(s, text_p)]
         dropped += len(item.skills) - len(keep)
         skills[p["id"]] = keep
     return {"batch_results": [{"batch_id": state["batch_id"], "skills": skills, "dropped": dropped}],
@@ -83,7 +84,8 @@ def merge_skills(state) -> dict:
             continue
         # keep the most frequent variant's spelling unless the model's canonical is one of them
         target = g.canonical if g.canonical in variants else max(variants, key=lambda v: first[v]["count"])
-        extra.update({v: target for v in variants})
+        # Only merge names that look like spellings of each other; the model over-merges.
+        extra.update({v: target for v in variants if v == target or related(v, target)})
     merged_into = sorted(f"{v}→{t}" for v, t in extra.items() if v != t)
     out = {"skills": merge(batches, extra)}
     if merged_into:

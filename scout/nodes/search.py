@@ -30,16 +30,29 @@ def plan_search(state) -> dict:
     return {"search_plan": plan.model_dump(), "llm_notes": notes}
 
 
+def describe_edit(old: dict, new: dict) -> str:
+    """Plain summary of what the user changed in the plan."""
+    parts = []
+    if old.get("title_variants") != new.get("title_variants"):
+        parts.append("titles " + ", ".join(new.get("title_variants", [])))
+    if old.get("location") != new.get("location"):
+        parts.append(f"location {new.get('location') or 'whole country'}")
+    if old.get("max_days_old") != new.get("max_days_old"):
+        parts.append(f"last {new.get('max_days_old')} days instead of {old.get('max_days_old')}")
+    return "; ".join(parts) or "no changes"
+
+
 def approve_plan(state) -> dict:
     """Second HITL pause: user approves or edits the plan before any API spend."""
     if state.get("auto_approve"):
-        return {}
+        return {"assumptions": ["Search plan used without review (review skipped)"]}
     decision = interrupt({"type": "approve_plan", "plan": state["search_plan"]})
     if isinstance(decision, dict) and decision:
         try:
             edited = SearchPlan(**{**state["search_plan"], **decision})
             return {"search_plan": edited.model_dump(),
-                    "assumptions": ["Search plan edited by the user before fetching"]}
+                    "assumptions": ["Search plan edited before fetching: "
+                                    + describe_edit(state["search_plan"], edited.model_dump())]}
         except Exception as e:  # invalid edit: keep the original plan, say so
             return {"assumptions": [f"Ignored invalid plan edit ({e}); used the drafted plan"]}
     return {}

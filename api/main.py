@@ -87,6 +87,11 @@ def _detail(node: str, upd: dict) -> str:
     if node == "analyse_batch":
         b = (upd.get("batch_results") or [{}])[0]
         return f"batch {b.get('batch_id', 0) + 1}: skills from {len(b.get('skills', {}))} postings"
+    if node == "approve_plan":
+        a = (upd.get("assumptions") or [""])[0]
+        if "review skipped" in a:
+            return "review skipped"
+        return "edited: " + a.split(": ", 1)[1] if a.startswith("Search plan edited") else "as drafted"
     if node == "assess_clarity":
         c = upd.get("clarity", {})
         return "clear" if c.get("is_clear") else "needs clarification"

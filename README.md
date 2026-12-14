@@ -20,9 +20,9 @@ Every number links to a real posting.
 
 </div>
 
-![Talent Market Scout web app showing a finished market brief for "Registered Nurse, London": outlook score, postings analysed, median pay, top skills, findings with confidence tags and source links, and the live run log](docs/web-app.png)
+![Talent Market Scout web app showing a finished market brief for "Software Engineer, Austin, Texas": hiring difficulty, postings analysed, median pay, top skills, findings with confidence tags and source links, and the run progress](docs/web-app.png)
 
-<sub>A finished brief for "Registered Nurse, London" in the live app (14 Dec 2026). Each finding's <b>Show sources</b> link opens the postings behind it.</sub>
+<sub>A finished brief for "Software Engineer, Austin, Texas" in the web app (14 Dec 2026). Each finding's <b>Show sources</b> link opens the postings behind it.</sub>
 
 ---
 
@@ -189,7 +189,7 @@ All routing happens in conditional edges (`route_clarity`, `route_enough`, `fan_
 | Field | Type / reducer | Written by | Why |
 |---|---|---|---|
 | `raw_request` | str | input | The original text, kept for re-checking clarity |
-| `user_id` | str | input | Namespace for long-term preferences in the Store |
+| `user_id` | str | input | Namespace for long-term preferences in the Store (the shared `guest` id used by the web app gets none) |
 | `auto_approve` | bool | input | Skips the plan-approval pause |
 | `request` | dict (HiringRequest) | intake, assess_clarity | Canonical role, location, country and currency |
 | `clarity` | dict (ClarityCheck) | assess_clarity | Routing flag plus the questions to ask |

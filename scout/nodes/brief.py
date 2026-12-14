@@ -15,18 +15,19 @@ def _evidence(basis: str, stats: dict, skills: dict) -> tuple[int, list[str], bo
     """(posting_count, evidence_ids, mixed) behind an insight of this basis."""
     sal = stats["salary"]
     if basis == "compensation":
-        return sal["n"], sal["evidence_ids"][:30], (sal.get("dispersion") or 0) > 0.6
+        return sal["n"], sal["evidence_ids"], (sal.get("dispersion") or 0) > 0.6
     if basis == "recency":
-        return len(stats["recent_ids"]), stats["recent_ids"][:30], False
+        return len(stats["recent_ids"]), stats["recent_ids"], False
     if basis == "employers":
         # Employer findings are judged over the whole sample (unique employers, concentration);
         # evidence lists the top employers' postings first.
-        ids = [i for e in stats["top_employers"][:5] for i in e["evidence_ids"]]
-        return stats["postings"], ids[:30], False
+        ids = [i for e in stats["top_employers"] for i in e["evidence_ids"]]
+        rest = [i for i in stats["all_ids"] if i not in set(ids)]
+        return stats["postings"], ids + rest, False
     if basis == "skills" and skills:
         top = next(iter(skills.values()))
         return top["count"], top["evidence_ids"], False
-    return stats["postings"], stats["all_ids"][:30], False
+    return stats["postings"], stats["all_ids"], False
 
 
 def _fallback_draft(req: dict, stats: dict, skills: dict, label: str) -> BriefDraft:
@@ -198,7 +199,7 @@ def to_markdown(b: dict, postings: dict[str, dict] | None = None) -> str:
 
 def render(state, *, store: BaseStore = None) -> dict:
     cur = state["request"].get("currency")
-    if store is not None and state.get("user_id") and cur:
+    if store is not None and state.get("user_id") not in (None, "", "guest") and cur:
         store.put(("prefs", state["user_id"]), "defaults", {"currency": cur.upper()})
     postings = {p["id"]: p for p in state.get("postings", [])}
     return {"brief_markdown": to_markdown(state["brief"], postings)}
