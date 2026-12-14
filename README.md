@@ -104,6 +104,24 @@ cd web; npm install; npm run dev                 # UI → http://localhost:5173 
 
 </details>
 
+<details>
+<summary><b>Telegram bot (optional)</b></summary>
+
+The same graph also runs from a Telegram chat, through a webhook on the API (`api/telegram.py`).
+Send `Engineer, Texas`, and clarifying questions come back as buttons. Tap one, or type your own answer, and the run
+resumes with `Command(resume=...)` on the same thread. The reply is a short summary with `brief.md` and `brief.json` attached.
+
+1. Message [@BotFather](https://t.me/BotFather), send `/newbot`, and copy the token.
+2. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` (any random string) on the API.
+3. Register the webhook once:
+   ```
+   https://api.telegram.org/bot<TOKEN>/setWebhook?url=<API_URL>/api/telegram&secret_token=<SECRET>
+   ```
+
+Requests without the secret header are rejected. The run limit applies per chat. Plan review is skipped in chat.
+
+</details>
+
 ---
 
 ## 🛠 Development
@@ -244,6 +262,7 @@ Thresholds, the dedupe keys, the broadening ladder and the reasoning behind each
 ```
 .
 ├── api/main.py          FastAPI: streaming run/resume endpoints around the graph
+├── api/telegram.py      Telegram webhook: same graph, pauses as inline buttons
 ├── web/                 React + TypeScript + Tailwind frontend (Vite)
 ├── app.py               Streamlit fallback UI
 ├── cli.py               Terminal runner; generates samples/
