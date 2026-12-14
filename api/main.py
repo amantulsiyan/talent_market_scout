@@ -12,8 +12,10 @@ paused run survives API restarts and can be resumed from any instance.
 """
 import json
 import os
+import threading
 import time
 import uuid
+from contextlib import asynccontextmanager
 from collections import defaultdict, deque
 from functools import lru_cache
 from typing import Any
@@ -36,17 +38,38 @@ def _origins(raw: str) -> list[str]:
     return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
 
 
-app = FastAPI(title="Talent Market Scout API")
+_graph_lock = threading.Lock()
+
+
+@lru_cache(maxsize=1)
+def _build():
+    return build_graph()
+
+
+def graph():
+    # Building opens the Postgres pool and runs setup(): ~5 s on a cold Neon.
+    # The lock stops two first requests from building it twice.
+    with _graph_lock:
+        return _build()
+
+
+graph.cache_clear = _build.cache_clear  # tests reset the cached graph between cases
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    # Warm in the background so the server accepts requests at once,
+    # and the first run doesn't pay the setup cost.
+    threading.Thread(target=graph, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Talent Market Scout API", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_origins(os.getenv("FRONTEND_ORIGINS", "http://localhost:5173")),
     allow_methods=["*"], allow_headers=["*"],
 )
-
-
-@lru_cache(maxsize=1)
-def graph():
-    return build_graph()
 
 
 class StartRun(BaseModel):
@@ -131,6 +154,7 @@ def _stream(inp, thread_id: str):
 @app.get("/api/health")
 def health():
     missing = [k for k in ("OPENAI_API_KEY", "ADZUNA_APP_ID", "ADZUNA_APP_KEY") if not getattr(config, k)]
+    graph()  # waits for the warm-up, so "API ready" means a run can start at full speed
     return {"ok": not missing, "missing": missing, "persistence": "postgres" if config.DATABASE_URL else "memory"}
 
 
