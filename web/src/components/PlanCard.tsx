@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import type { SearchPlan } from '../types'
+import { Button, Panel, TextField } from '../ui'
 
 interface Props {
   plan: SearchPlan
   busy: boolean
   onApprove: (edits: Partial<SearchPlan> | true) => void
 }
-
-const field = 'mt-1 w-full border-b border-line bg-transparent py-1.5 focus:border-accent focus:outline-none'
 
 export function PlanCard({ plan, busy, onApprove }: Props) {
   const [variants, setVariants] = useState(plan.title_variants.join(', '))
@@ -24,48 +23,65 @@ export function PlanCard({ plan, busy, onApprove }: Props) {
   }
 
   return (
-    <section className="fade-up rounded-md border border-line border-t-4 border-t-mark bg-surface p-5 sm:p-6">
-      <h2 className="condensed text-2xl font-bold">Check the search before any postings are fetched</h2>
-      {plan.rationale && <p className="mt-2 max-w-prose leading-relaxed text-muted">{plan.rationale}</p>}
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        <label className="sm:col-span-2">
-          <span className="label">Job titles, comma-separated</span>
-          <input className={field} value={variants} disabled={busy} onChange={(e) => setVariants(e.target.value)} />
-        </label>
-        <label>
-          <span className="label">Location</span>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!busy) approve()
+      }}
+    >
+    <Panel
+      tone="attention"
+      status="Waiting for you"
+      title="Review the search"
+      description={plan.rationale || 'Check the search before any postings are fetched. Edit anything that looks wrong.'}
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted">No postings are fetched until you approve.</p>
+          <Button type="submit" loading={busy} loadingLabel="Fetching…">
+            Approve and fetch postings
+          </Button>
+        </div>
+      }
+      className="enter"
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          className="sm:col-span-2"
+          label="Job titles to search"
+          hint="Separate titles with commas"
+          value={variants}
+          disabled={busy}
+          onChange={(e) => setVariants(e.target.value)}
+        />
+        <TextField
+          label="Location"
+          hint={`Country: ${plan.country_code.toUpperCase() || 'unknown'}. Leave empty to search the whole country.`}
+          placeholder="Whole country"
+          value={location}
+          disabled={busy}
+          onChange={(e) => setLocation(e.target.value)}
+        />
+        <div>
+          <label htmlFor="days" className="mb-1.5 block text-sm font-medium text-ink">
+            Posted in the last <span className="tabular">{days}</span> days
+          </label>
           <input
-            className={field}
-            value={location}
-            placeholder="whole country"
-            disabled={busy}
-            onChange={(e) => setLocation(e.target.value)}
-          />
-          <span className="mt-1 block text-xs text-muted">Country: {plan.country_code.toUpperCase() || '?'}</span>
-        </label>
-        <label>
-          <span className="label">
-            Posted in the last <span className="text-ink tabular-nums">{days}</span> days
-          </span>
-          <input
+            id="days"
             type="range"
             min={7}
             max={90}
             value={days}
             disabled={busy}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="mt-3 w-full accent-accent"
+            className="h-10 w-full accent-[var(--color-accent)]"
           />
-        </label>
+          <p className="mt-1.5 flex justify-between text-xs text-muted tabular">
+            <span>7 days</span>
+            <span>90 days</span>
+          </p>
+        </div>
       </div>
-      <button
-        type="button"
-        disabled={busy}
-        onClick={approve}
-        className="mt-6 w-full rounded bg-accent px-5 py-3 font-display font-semibold text-white transition-colors hover:bg-ink disabled:bg-line disabled:text-muted sm:w-auto"
-      >
-        Approve and fetch postings
-      </button>
-    </section>
+    </Panel>
+    </form>
   )
 }

@@ -3,8 +3,9 @@ import type { AgentEvent } from './types'
 const BASE = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
 /** POST and read the NDJSON event stream line by line. */
-async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => void) {
+async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => void, signal?: AbortSignal) {
   const res = await fetch(`${BASE}${path}`, {
+    signal,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -35,11 +36,11 @@ async function stream(path: string, body: unknown, onEvent: (e: AgentEvent) => v
   if (buf.trim()) onEvent(JSON.parse(buf) as AgentEvent)
 }
 
-export const startRun = (request: string, userId: string, autoApprove: boolean, onEvent: (e: AgentEvent) => void) =>
-  stream('/api/runs', { request, user_id: userId, auto_approve: autoApprove }, onEvent)
+export const startRun = (request: string, autoApprove: boolean, onEvent: (e: AgentEvent) => void, signal?: AbortSignal) =>
+  stream('/api/runs', { request, auto_approve: autoApprove }, onEvent, signal)
 
-export const resumeRun = (threadId: string, value: unknown, onEvent: (e: AgentEvent) => void) =>
-  stream(`/api/runs/${threadId}/resume`, { value }, onEvent)
+export const resumeRun = (threadId: string, value: unknown, onEvent: (e: AgentEvent) => void, signal?: AbortSignal) =>
+  stream(`/api/runs/${threadId}/resume`, { value }, onEvent, signal)
 
 export async function health(): Promise<{ ok: boolean; missing: string[]; persistence: string }> {
   const r = await fetch(`${BASE}/api/health`)

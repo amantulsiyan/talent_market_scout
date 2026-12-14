@@ -1,71 +1,84 @@
 import { useState } from 'react'
 import type { ClarifyQuestion } from '../types'
+import { Button, ChoiceGroup, Panel, TextField } from '../ui'
+
+/** Options that only mean "type your own": the text box already covers them. */
+const CATCH_ALL = /^(other|others|something else|not sure|none of these)\b/i
 
 interface Props {
   reason: string
   questions: ClarifyQuestion[]
+  /** Answers from earlier rounds of this run, shown for context. */
+  earlier: { question: string; answer: string }[]
+  round: number
   busy: boolean
   onAnswer: (answers: Record<string, string>) => void
 }
 
-export function ClarifyCard({ reason, questions, busy, onAnswer }: Props) {
-  const [answers, setAnswers] = useState<Record<string, string>>({})
+export function ClarifyCard({ reason, questions, earlier, round, busy, onAnswer }: Props) {
+  const [picked, setPicked] = useState<Record<string, string>>({})
   const [custom, setCustom] = useState<Record<string, string>>({})
-  const final = Object.fromEntries(questions.map((q) => [q.question, (custom[q.question] || answers[q.question] || '').trim()]))
-  const complete = questions.every((q) => final[q.question])
+  const final = Object.fromEntries(questions.map((q) => [q.question, (custom[q.question] || picked[q.question] || '').trim()]))
+  const remaining = questions.filter((q) => !final[q.question]).length
 
   return (
-    <section className="fade-up rounded-md border border-line border-t-4 border-t-mark bg-surface p-5 sm:p-6">
-      <h2 className="condensed text-2xl font-bold">The agent needs an answer before it searches</h2>
-      <p className="mt-2 max-w-prose leading-relaxed text-muted">{reason}</p>
-      <div className="mt-6 space-y-6">
-        {questions.map((q, qi) => (
-          <fieldset key={q.question}>
-            <legend className="mb-3 font-display text-lg font-semibold">
-              <span className="mr-2 text-faint tabular-nums">{qi + 1}.</span>
-              {q.question}
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              {q.options.map((opt) => {
-                const on = answers[q.question] === opt && !custom[q.question]
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    aria-pressed={on}
-                    disabled={busy}
-                    onClick={() => {
-                      setAnswers({ ...answers, [q.question]: opt })
-                      setCustom({ ...custom, [q.question]: '' })
-                    }}
-                    className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-                      on ? 'border-ink bg-mark text-ink font-bold' : 'border-line text-ink hover:border-accent'
-                    }`}
-                  >
-                    {opt}
-                  </button>
-                )
-              })}
-            </div>
-            <input
-              aria-label={`Your own answer: ${q.question}`}
-              className="mt-3 w-full max-w-sm border-b border-line bg-transparent py-1.5 text-sm placeholder:text-faint focus:border-accent focus:outline-none"
-              placeholder="or write your own answer"
-              value={custom[q.question] ?? ''}
-              disabled={busy}
-              onChange={(e) => setCustom({ ...custom, [q.question]: e.target.value })}
-            />
-          </fieldset>
-        ))}
-      </div>
-      <button
-        type="button"
-        disabled={busy || !complete}
-        onClick={() => onAnswer(final)}
-        className="mt-6 w-full rounded bg-accent px-5 py-3 font-display font-semibold text-white transition-colors hover:bg-ink disabled:bg-line disabled:text-muted sm:w-auto"
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!remaining && !busy) onAnswer(final)
+      }}
+    >
+      <Panel
+        tone="attention"
+        status={round > 1 ? `Waiting for you · question round ${round}` : 'Waiting for you'}
+        title="Answer before the agent searches"
+        description={reason}
+        footer={
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-muted">{remaining ? `${remaining} of ${questions.length} still to answer` : 'All answered'}</p>
+            <Button type="submit" disabled={remaining > 0} loading={busy} loadingLabel="Continuing…">
+              Continue
+            </Button>
+          </div>
+        }
+        className="enter"
       >
-        Continue the run
-      </button>
-    </section>
+        {earlier.length > 0 && (
+          <dl className="mb-6 rounded-sm bg-subtle px-4 py-3 text-sm">
+            <dt className="font-semibold text-ink">You already answered</dt>
+            {earlier.map((x) => (
+              <dd key={x.question} className="mt-1 text-muted">
+                {x.question} <span className="font-medium text-ink">{x.answer}</span>
+              </dd>
+            ))}
+          </dl>
+        )}
+        <div className="space-y-7">
+          {questions.map((q) => (
+            <div key={q.question}>
+              <ChoiceGroup
+                legend={q.question}
+                options={q.options.filter((o) => !CATCH_ALL.test(o.trim()))}
+                value={custom[q.question] ? null : (picked[q.question] ?? null)}
+                disabled={busy}
+                onChange={(v) => {
+                  setPicked({ ...picked, [q.question]: v })
+                  setCustom({ ...custom, [q.question]: '' })
+                }}
+              />
+              <TextField
+                className="mt-3 max-w-sm"
+                label={`Or type your own answer to: ${q.question}`}
+                hideLabel
+                placeholder="Or type your own answer"
+                value={custom[q.question] ?? ''}
+                disabled={busy}
+                onChange={(e) => setCustom({ ...custom, [q.question]: e.target.value })}
+              />
+            </div>
+          ))}
+        </div>
+      </Panel>
+    </form>
   )
 }
