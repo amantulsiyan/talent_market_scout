@@ -113,15 +113,25 @@ def start(chat: int, text: str):
 def run(chat: int, inp, thread: str):
     from api.main import _detail, graph
     cfg = {"configurable": {"thread_id": thread}}
-    progress = say(chat, "Working on it…")
-    mid, lines, last = (progress or {}).get("message_id"), [], 0.0
+    tg("sendChatAction", chat_id=chat, action="typing")
+    progress = say(chat, "⏳ On it. I'm reading live job postings; a brief takes about 30 seconds. "
+                         "Each step will appear here as it finishes.")
+    mid, lines, last, t0 = (progress or {}).get("message_id"), [], 0.0, time.time()
+    stop = threading.Event()
 
     def show(force=False):
         nonlocal last
-        if mid and lines and (force or time.time() - last > 1.5):  # stay under edit rate limits
-            tg("editMessageText", chat_id=chat, message_id=mid, text="\n".join(lines[-15:]))
+        if mid and (force or time.time() - last > 1.5):  # stay under edit rate limits
+            tail = [] if stop.is_set() else [f"⏳ Working… {int(time.time() - t0)}s"]
+            tg("editMessageText", chat_id=chat, message_id=mid, text="\n".join(lines[-15:] + tail))
             last = time.time()
 
+    def heartbeat():  # slow steps (fetch, skills, writing) still show signs of life
+        while not stop.wait(4):
+            tg("sendChatAction", chat_id=chat, action="typing")
+            show()
+
+    threading.Thread(target=heartbeat, daemon=True).start()
     try:
         for chunk in graph().stream(inp, cfg, stream_mode="updates"):
             for node, upd in chunk.items():
@@ -130,6 +140,7 @@ def run(chat: int, inp, thread: str):
                 detail = _detail(node, upd)
                 lines.append(f"✓ {STEP.get(node, node)}" + (f": {detail}" if detail else ""))
                 show()
+        stop.set()
         show(force=True)
         snap = graph().get_state(cfg)
         if snap.interrupts:
@@ -138,6 +149,8 @@ def run(chat: int, inp, thread: str):
         send_brief(chat, snap.values)
     except Exception as e:  # never leave the chat hanging
         say(chat, f"Something went wrong: {type(e).__name__}: {e}")
+    finally:
+        stop.set()
     with _lock:
         _chats.pop(chat, None)
 
